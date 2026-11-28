@@ -23,6 +23,8 @@ I prototype the ideas I advise on — small, honest, working systems rather than
 
 | Project | What it shows |
 |---|---|
+| [**uc-telco-revenue-at-risk**](demos/uc-telco-revenue-at-risk) | Governed agent on Databricks Unity Catalog: ranks open network incidents by enterprise revenue at risk (SLA penalties plus churn exposure) and proposes the next action, through read-only UC functions, with a column mask, row filter, decision log and pilot PRD |
+| [**uc-kyc-review-agent**](demos/uc-kyc-review-agent) | Governed KYC review agent on Unity Catalog: document extractions in a UC volume, five checks per review, clear, review or escalate, with no personal data reaching the agent, four-eyes approval and a pilot PRD |
 | [**ai-receivables-agent**](demos/ai-receivables-agent) | Field prototype: an agent that ranks overdue invoices, explains each priority and drafts the next action for a person to approve, with a value case and pilot criteria ([live demo](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-receivables-agent/index.html)) |
 | [**trading-scorer**](https://github.com/alihanarica/trading-scorer) | Streamlit dashboard scoring a stock against 15 strategies (ML, genetic algorithm, Q-learning, sentiment) — with each method's limits stated openly |
 | [**jobradar**](https://github.com/alihanarica/jobradar) | Local-first job-search assistant: on-demand scanning, filtering and LLM fit scoring with a local model, no cloud API |
@@ -30,6 +32,6 @@ I prototype the ideas I advise on — small, honest, working systems rather than
 
 Private work in maritime situational awareness, passive airspace sensing and network-security tooling is available on request.
 
-**Toolbox:** Python · FastAPI · Streamlit · scikit-learn · SQL · geospatial (STAC, Sentinel) · local LLMs (Ollama) · data governance & AI risk frameworks
+**Toolbox:** Python · SQL · Databricks Unity Catalog and Delta Lake · DuckDB · FastAPI · Streamlit · scikit-learn · geospatial (STAC, Sentinel) · local LLMs (Ollama) · data governance & AI risk frameworks
 
 📫 [LinkedIn](https://www.linkedin.com/in/alihanarica)
