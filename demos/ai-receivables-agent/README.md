@@ -45,7 +45,11 @@ I used this method in AI sales: when customer, seller and partner agree acceptan
 | Average days late | Payment history of cleared items |
 | Credit limit use | SAP Credit Management |
 | Open disputes | SAP Dispute Management |
-| Worklist and approval | An agent built in Joule Studio, with the collector approving each action |
+| Daily worklist | Collection worklists in SAP Collections Management, ordered by the collection strategy |
+| Drafted reminder | Dunning notices and customer correspondence, with dunning blocks on disputed items |
+| Approval | An agent built in Joule Studio, with the collector approving each action |
+
+A collection strategy orders customers by fixed rules. The agent would keep that worklist and add two things: a ranking of each invoice from the five factors above, and the reason for each priority in plain words, so a collector can check it before acting.
 
 ## Notes
 
