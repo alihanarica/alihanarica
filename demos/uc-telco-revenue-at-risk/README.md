@@ -1,5 +1,7 @@
 # Revenue at risk: a governed agent on Unity Catalog
 
+> **This project now lives in its own repository: [alihanarica/uc-telco-revenue-at-risk](https://github.com/alihanarica/uc-telco-revenue-at-risk).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+
 **Which network faults put the most enterprise revenue at risk right now, and what should operations do first?**
 
 A field prototype for telecom operators. It joins network incidents, SLA contracts and customer accounts in Unity Catalog, ranks open incidents by revenue at risk, and lets an agent propose the next action for each one. The agent reads only through governed SQL functions, and a person approves every proposal.

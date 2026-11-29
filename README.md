@@ -15,25 +15,27 @@
 
 ### What I build
 
+One idea runs through every project here: **AI proposes, deterministic rules and people decide, and every result can be checked afterwards.** The agents leave the final call to a person, the risk gates cannot be overridden by a model, and the proofs are rebuilt from scratch by an independent checker.
+
 Small, honest, working systems rather than slideware. Every project below runs and shows a real screenshot; most have tests or a verifier that run on GitHub Actions on every change, and each README says plainly what the project does not claim. I build with AI coding assistants; the design, review and testing are mine.
 
 #### AI agents for enterprise decisions
 
-*Field prototypes in this repository, all on synthetic data. Each one answers one business question and leaves the final decision to a person.*
+*Field prototypes, all on synthetic data. Each one answers one business question and leaves the final decision to a person.*
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="demos/ai-receivables-agent"><img src="demos/ai-receivables-agent/screenshot-worklist.png" alt="Receivables agent worklist"></a><br>
-<b><a href="demos/ai-receivables-agent">Receivables agent</a></b><br>
+<a href="https://github.com/alihanarica/ai-receivables-agent"><img src="demos/ai-receivables-agent/screenshot-worklist.png" alt="Receivables agent worklist"></a><br>
+<b><a href="https://github.com/alihanarica/ai-receivables-agent">Receivables agent</a></b><br>
 <i>Which invoices should collections chase today, and why?</i> Ranks every open invoice, explains each priority, drafts the next action for a person to approve and puts a number on the value.<br>
-<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-receivables-agent/index.html"><b>Live demo</b></a> · JavaScript, one HTML file
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/ai-receivables-agent/blob/main/index.html"><b>Live demo</b></a> · JavaScript, one HTML file
 </td>
 <td width="50%" valign="top">
-<a href="demos/agent-payment-trust"><img src="demos/agent-payment-trust/screenshot-queue.png" alt="Agent payment trust decision queue"></a><br>
-<b><a href="demos/agent-payment-trust">Agent payment trust</a></b><br>
+<a href="https://github.com/alihanarica/agent-payment-trust"><img src="demos/agent-payment-trust/screenshot-queue.png" alt="Agent payment trust decision queue"></a><br>
+<b><a href="https://github.com/alihanarica/agent-payment-trust">Agent payment trust</a></b><br>
 <i>Should a card issuer approve, step up or decline a purchase made by an AI agent?</i> Weighs agent identity, the cardholder's mandate, behaviour and threat intelligence, with reasons, a decision record and a break-even value case.<br>
-<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/agent-payment-trust/index.html"><b>Live demo</b></a> · JavaScript, Node tests
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/agent-payment-trust/blob/main/index.html"><b>Live demo</b></a> · JavaScript, Node tests
 </td>
 </tr>
 <tr>
@@ -44,16 +46,16 @@ Small, honest, working systems rather than slideware. Every project below runs a
 <a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-adoption-scale-evidence/examples/index.html"><b>Interactive demo</b></a> · Python, CI-verified output
 </td>
 <td width="50%" valign="top">
-<a href="demos/uc-telco-revenue-at-risk"><img src="demos/uc-telco-revenue-at-risk/docs/local-run.png" alt="Revenue at risk agent output"></a><br>
-<b><a href="demos/uc-telco-revenue-at-risk">Revenue at risk on Unity Catalog</a></b><br>
+<a href="https://github.com/alihanarica/uc-telco-revenue-at-risk"><img src="demos/uc-telco-revenue-at-risk/docs/local-run.png" alt="Revenue at risk agent output"></a><br>
+<b><a href="https://github.com/alihanarica/uc-telco-revenue-at-risk">Revenue at risk on Unity Catalog</a></b><br>
 <i>Which network faults put the most enterprise revenue at risk, and what should operations do first?</i> Ranks open incidents by SLA penalties plus churn exposure; the agent reads only through governed SQL functions.<br>
 Databricks Unity Catalog, SQL, DuckDB test harness
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="demos/uc-kyc-review-agent"><img src="demos/uc-kyc-review-agent/docs/local-run.png" alt="KYC review agent output"></a><br>
-<b><a href="demos/uc-kyc-review-agent">KYC review agent on Unity Catalog</a></b><br>
+<a href="https://github.com/alihanarica/uc-kyc-review-agent"><img src="demos/uc-kyc-review-agent/docs/local-run.png" alt="KYC review agent output"></a><br>
+<b><a href="https://github.com/alihanarica/uc-kyc-review-agent">KYC review agent on Unity Catalog</a></b><br>
 <i>Which KYC reviews can be cleared today, and which need a person?</i> Five checks per review, clear, review or escalate, no personal data reaching the agent and four-eyes approval.<br>
 Databricks Unity Catalog, column masks, row filters
 </td>

@@ -1,5 +1,7 @@
 # KYC review agent: governed checks on Unity Catalog
 
+> **This project now lives in its own repository: [alihanarica/uc-kyc-review-agent](https://github.com/alihanarica/uc-kyc-review-agent).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+
 **Which KYC reviews can be cleared today, and which need a person?**
 
 A field prototype for banks. It runs the routine checks of a KYC refresh in Unity Catalog, sorts the review queue into clear, review and escalate, and lets an agent prepare each case for the reviewer. The agent never sees a name or a date of birth, never closes a case, and records every proposal with the data and rules version it used.
