@@ -6,7 +6,7 @@ A KYC preparation assistant can generate more prepared reviews while creating mo
 
 **Portfolio case study by Alihan Arica. Synthetic data, AI-assisted implementation.** It represents a proposed management approach, not a historical multi-country deployment, an employer project or a validated compliance system. No Pfizer affiliation, internal information or endorsement is implied.
 
-[Read the decision memo](examples/decision_memo.md) · [Inspect the evidence JSON](examples/evidence.json) · [Decision policy](data/policy.json) · [Operating model](docs/operating_model.md)
+[Open the interactive demo](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-adoption-scale-evidence/examples/index.html) · [Read the decision memo](examples/decision_memo.md) · [Inspect the evidence JSON](examples/evidence.json) · [Decision policy](data/policy.json) · [Operating model](docs/operating_model.md)
 
 ![Portfolio evidence overview with four explained recommendations](docs/portfolio-overview.svg)
 
