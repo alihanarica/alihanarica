@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+<title id="title">AI adoption and scale evidence across four synthetic market cohorts</title>
+<desc id="desc">TR Scale, UK Adapt, SA Hold, DE Retire. Values are modeled capacity, not cash savings.</desc>
+<rect width="1080" height="440" fill="#f3f6f8" rx="14"/>
+<rect width="1080" height="130" fill="#142b43" rx="14"/>
+<text x="36" y="39" fill="#bbccdb" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">INDEPENDENT PORTFOLIO CASE STUDY</text>
+<text x="36" y="81" fill="white" font-family="Arial,sans-serif" font-size="30" font-weight="bold">AI Adoption and Scale Evidence</text>
+<text x="36" y="108" fill="#dce6ef" font-family="Arial,sans-serif" font-size="15">KYC review preparation · one workflow · four illustrative market cohorts</text>
+<rect x="30" y="154" width="240" height="210" fill="white" stroke="#dce4eb" rx="8"/>
+<text x="50" y="190" fill="#172c43" font-family="Arial,sans-serif" font-size="24" font-weight="bold">TR</text>
+<rect x="50" y="204" width="90" height="27" fill="#e1f1e8" rx="13"/>
+<text x="60" y="223" fill="#1f6343" font-family="Arial,sans-serif" font-size="13" font-weight="bold">SCALE</text>
+<text x="50" y="263" fill="#172c43" font-family="Arial,sans-serif" font-size="23" font-weight="bold">80%</text>
+<text x="50" y="284" fill="#52667a" font-family="Arial,sans-serif" font-size="13">meaningful adoption</text>
+<text x="50" y="319" fill="#172c43" font-family="Arial,sans-serif" font-size="20">$534.45</text>
+<text x="50" y="340" fill="#52667a" font-family="Arial,sans-serif" font-size="12">modeled net capacity value</text>
+<rect x="290" y="154" width="240" height="210" fill="white" stroke="#dce4eb" rx="8"/>
+<text x="310" y="190" fill="#172c43" font-family="Arial,sans-serif" font-size="24" font-weight="bold">UK</text>
+<rect x="310" y="204" width="90" height="27" fill="#fff0d1" rx="13"/>
+<text x="320" y="223" fill="#80550b" font-family="Arial,sans-serif" font-size="13" font-weight="bold">ADAPT</text>
+<text x="310" y="263" fill="#172c43" font-family="Arial,sans-serif" font-size="23" font-weight="bold">50%</text>
+<text x="310" y="284" fill="#52667a" font-family="Arial,sans-serif" font-size="13">meaningful adoption</text>
+<text x="310" y="319" fill="#172c43" font-family="Arial,sans-serif" font-size="20">$94.45</text>
+<text x="310" y="340" fill="#52667a" font-family="Arial,sans-serif" font-size="12">modeled net capacity value</text>
+<rect x="550" y="154" width="240" height="210" fill="white" stroke="#dce4eb" rx="8"/>
+<text x="570" y="190" fill="#172c43" font-family="Arial,sans-serif" font-size="24" font-weight="bold">SA</text>
+<rect x="570" y="204" width="90" height="27" fill="#e6ecf5" rx="13"/>
+<text x="580" y="223" fill="#355077" font-family="Arial,sans-serif" font-size="13" font-weight="bold">HOLD</text>
+<text x="570" y="263" fill="#172c43" font-family="Arial,sans-serif" font-size="23" font-weight="bold">90%</text>
+<text x="570" y="284" fill="#52667a" font-family="Arial,sans-serif" font-size="13">meaningful adoption</text>
+<text x="570" y="319" fill="#172c43" font-family="Arial,sans-serif" font-size="20">$534.45</text>
+<text x="570" y="340" fill="#52667a" font-family="Arial,sans-serif" font-size="12">modeled net capacity value</text>
+<rect x="810" y="154" width="240" height="210" fill="white" stroke="#dce4eb" rx="8"/>
+<text x="830" y="190" fill="#172c43" font-family="Arial,sans-serif" font-size="24" font-weight="bold">DE</text>
+<rect x="830" y="204" width="90" height="27" fill="#f6e2e2" rx="13"/>
+<text x="840" y="223" fill="#8c3030" font-family="Arial,sans-serif" font-size="13" font-weight="bold">RETIRE</text>
+<text x="830" y="263" fill="#172c43" font-family="Arial,sans-serif" font-size="23" font-weight="bold">80%</text>
+<text x="830" y="284" fill="#52667a" font-family="Arial,sans-serif" font-size="13">meaningful adoption</text>
+<text x="830" y="319" fill="#172c43" font-family="Arial,sans-serif" font-size="20">$-385.55</text>
+<text x="830" y="340" fill="#52667a" font-family="Arial,sans-serif" font-size="12">modeled net capacity value</text>
+<text x="36" y="399" fill="#80550b" font-family="Arial,sans-serif" font-size="14">Synthetic observations. Recommendations require human decisions. No cash savings claimed.</text>
+<text x="36" y="423" fill="#52667a" font-family="Arial,sans-serif" font-size="12">Observation window 22–29 November 2026 · Readiness evidence evaluated before performance</text>
+</svg>
