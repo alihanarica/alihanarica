@@ -1,6 +1,6 @@
 # Trust decisions for AI-agent payments
 
-> **This project now lives in its own repository: [alihanarica/agent-payment-trust](https://github.com/alihanarica/agent-payment-trust).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+> Latest version and updates: [github.com/alihanarica/agent-payment-trust](https://github.com/alihanarica/agent-payment-trust)
 
 ### When an AI agent pays for a cardholder, should the issuer approve, ask for a passkey or decline?
 

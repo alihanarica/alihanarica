@@ -1,6 +1,6 @@
 # KYC review agent: governed checks on Unity Catalog
 
-> **This project now lives in its own repository: [alihanarica/uc-kyc-review-agent](https://github.com/alihanarica/uc-kyc-review-agent).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+> Latest version and updates: [github.com/alihanarica/uc-kyc-review-agent](https://github.com/alihanarica/uc-kyc-review-agent)
 
 **Which KYC reviews can be cleared today, and which need a person?**
 

@@ -1,6 +1,6 @@
 # Receivables agent
 
-> **This project now lives in its own repository: [alihanarica/ai-receivables-agent](https://github.com/alihanarica/ai-receivables-agent).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+> Latest version and updates: [github.com/alihanarica/ai-receivables-agent](https://github.com/alihanarica/ai-receivables-agent)
 
 ### Which invoices should your collections team chase today, and why?
 

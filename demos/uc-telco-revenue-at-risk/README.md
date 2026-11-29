@@ -1,6 +1,6 @@
 # Revenue at risk: a governed agent on Unity Catalog
 
-> **This project now lives in its own repository: [alihanarica/uc-telco-revenue-at-risk](https://github.com/alihanarica/uc-telco-revenue-at-risk).** This copy stays here so that links already shared keep working; new changes go to the new repository.
+> Latest version and updates: [github.com/alihanarica/uc-telco-revenue-at-risk](https://github.com/alihanarica/uc-telco-revenue-at-risk)
 
 **Which network faults put the most enterprise revenue at risk right now, and what should operations do first?**
 
