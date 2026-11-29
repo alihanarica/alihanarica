@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Decisions for AI-Agent Payments: Field Prototype</title>
+<meta name="description" content="Independent field prototype: how a card issuer could approve, step up or decline purchases made by AI agents, with reasons, a decision record, a value case and a go-to-market view. Invented data only.">
+<style>
+:root{
+  --bg:#F5F8FC; --card:#FFFFFF; --ink:#0B2545; --ink2:#334155; --muted:#5B6B80;
+  --navy:#0B2545; --blue:#1F4E79; --mid:#2E75B6; --tile:#EAF1F8; --rule:#D6E2F0;
+  --good:#1E7B4F; --warn:#9A6200; --crit:#B42318; --chip:#EEF3F9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1726; --card:#13213A; --ink:#E6EEF8; --ink2:#C3D1E3; --muted:#93A6BF;
+    --navy:#9CC3EC; --blue:#6FA8DC; --mid:#6FA8DC; --tile:#1A2C4A; --rule:#2A3F63;
+    --good:#5CC497; --warn:#E3B04B; --crit:#F08A80; --chip:#1A2C4A;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header h1{color:var(--ink);font-size:26px;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+.banner{margin:14px 0 22px;padding:10px 14px;border-left:4px solid var(--mid);background:var(--tile);border-radius:6px;font-size:14px}
+h2{color:var(--blue);font-size:18px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2.wl{grid-template-columns:1.7fr 1fr}
+@media (max-width:820px){.grid3,.grid2,.grid2.wl{grid-template-columns:1fr}}
+.kpi .v{font-size:26px;font-weight:700;color:var(--ink)}
+.kpi .l{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px;font-size:14px}
+.step b{display:block;color:var(--ink);margin-bottom:2px}
+.step b::before{counter-increment:s;content:counter(s) ". ";color:var(--mid)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar label{font-size:13px;color:var(--muted)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:5px 8px}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:6px;border:1px solid var(--mid);background:var(--card);color:var(--blue);padding:4px 10px}
+button.primary{background:var(--mid);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;background:var(--tile);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel{background:var(--tile)}
+tbody tr{cursor:pointer}
+.bar{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;min-width:70px}
+.bar>span{display:block;height:100%;background:var(--mid);border-radius:4px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--chip);color:var(--ink2)}
+td .cust{white-space:nowrap}
+.chip.crit{color:var(--crit)} .chip.warn{color:var(--warn)} .chip.good{color:var(--good)}
+.chip.crit::before{content:"\25B2 "} .chip.warn::before{content:"\25CF "} .chip.good::before{content:"\2713 "}
+.detail h3{margin:0 0 6px;color:var(--ink);font-size:16px}
+.detail ul{margin:6px 0 10px;padding-left:18px}
+.draft{white-space:pre-wrap;background:var(--tile);border-radius:8px;padding:10px;font-size:13.5px}
+.muted{color:var(--muted);font-size:13px}
+.form{display:grid;grid-template-columns:1fr 130px;gap:8px 10px;align-items:center;font-size:14px}
+.form input{width:130px;text-align:right}
+.out td{font-size:14px}
+.out td.num{font-weight:600;color:var(--ink)}
+svg text{fill:var(--ink2);font-size:12px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:12.5px;opacity:0;transition:opacity .1s}
+footer{margin-top:32px;font-size:13px;color:var(--muted)}
+a{color:var(--mid)}
+
+.detail ul{margin:4px 0 10px}
+.detail .draft{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Trust decisions for AI-agent payments: a field prototype</h1>
+  <p>When an AI agent pays on a cardholder's behalf, should the issuer approve, ask for a passkey or decline? And how would you take that decision service to banks across EEMEA?</p>
+</header>
+<div class="banner"><b>Read this first.</b> This is an independent field prototype by Alihan Arıca, built with AI coding tools, to show how I would frame and commercialise a trust service for agent-initiated payments. It is not a product of any card network, uses no network data or interfaces and is not connected to any system. The bank, agents, merchants and figures are invented.</div>
+
+<section>
+  <h2>1. The issuer and the question</h2>
+  <div class="grid3">
+    <div class="card kpi"><div class="v" id="k-app">-</div><div class="l">approved without friction</div></div>
+    <div class="card kpi"><div class="v" id="k-step">-</div><div class="l">sent to a passkey check (step-up)</div></div>
+    <div class="card kpi"><div class="v" id="k-dec">-</div><div class="l">declined, each with a stated reason</div></div>
+  </div>
+  <p class="muted">Sample issuer: a mid-size card issuer in EEMEA. The queue below shows one morning of card-not-present purchases that AI agents made for cardholders. The risk team's problem: if they treat every agent purchase as unusual, they decline good customers; if they treat agents like people, fraud moves into the agent channel.</p>
+</section>
+
+<section>
+  <h2>2. How the decision works</h2>
+  <div class="steps">
+    <div class="step"><b>Identify the agent</b>Is the agent verified, only registered, or unknown? Is the card held as a token bound to that agent?</div>
+    <div class="step"><b>Check the mandate</b>Did the cardholder allow this agent this category, this amount and this period?</div>
+    <div class="step"><b>Compare and enrich</b>Behaviour against the card's history, plus threat intelligence on the merchant and the credential.</div>
+    <div class="step"><b>Decide and explain</b>Approve, step up or decline, with the top reasons in plain words and a decision record an analyst can review.</div>
+  </div>
+</section>
+
+<section>
+  <h2>3. This morning's decision queue</h2>
+  <div class="toolbar">
+    <label for="f-dec">Decision</label>
+    <select id="f-dec"><option value="">All decisions</option><option value="approve">Approve</option><option value="step_up">Step-up</option><option value="decline">Decline</option></select>
+    <span class="muted" id="review-count"></span>
+  </div>
+  <div class="grid2 wl">
+    <div class="tablewrap">
+      <table id="queue" aria-label="Decision queue">
+        <thead><tr><th>Time</th><th>Agent</th><th>Merchant</th><th class="num">Amount (USD)</th><th>Risk</th><th>Decision</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. What it is worth to the issuer</h2>
+  <p class="muted">Change any assumption. All lines are per year. The point is the logic and the break-even volume, not the numbers, which are invented.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="form">
+        <label for="a-vol">Agent-initiated purchases per year (million)</label><input id="a-vol" type="number" value="12" min="0" step="0.5">
+        <label for="a-tkt">Average purchase (USD)</label><input id="a-tkt" type="number" value="70" min="0">
+        <label for="a-fr">Fraud losses today (% of value)</label><input id="a-fr" type="number" value="0.15" min="0" step="0.01">
+        <label for="a-frr">Fraud reduction with trust signals (%)</label><input id="a-frr" type="number" value="35" min="0" max="100">
+        <label for="a-fd">False declines today (% of purchases)</label><input id="a-fd" type="number" value="5" min="0" step="0.5">
+        <label for="a-fdr">Share of false declines recovered (%)</label><input id="a-fdr" type="number" value="30" min="0" max="100">
+        <label for="a-inc">Issuer income per approved purchase (% of value)</label><input id="a-inc" type="number" value="0.8" min="0" step="0.1">
+        <label for="a-su">Step-up rate (% of purchases)</label><input id="a-su" type="number" value="6" min="0" step="0.5">
+        <label for="a-suc">Cost per step-up (USD)</label><input id="a-suc" type="number" value="0.10" min="0" step="0.01">
+        <label for="a-fee">Annual cost of the service (USD thousand)</label><input id="a-fee" type="number" value="200" min="0" step="10">
+      </div>
+    </div>
+    <div class="card">
+      <table class="out" aria-label="Value case results"><tbody id="value-out"></tbody></table>
+      <svg id="chart" width="100%" height="190" role="img" aria-label="Net annual benefit by scenario"></svg>
+      <p class="muted" style="margin:4px 0 0">Net annual benefit by scenario: low and high use half and one and a half times the base fraud reduction and recovery.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Taking it to market in EEMEA</h2>
+  <div class="tablewrap">
+    <table aria-label="Who buys and why">
+      <thead><tr><th>Buyer</th><th>Their problem</th><th>What they buy</th><th>What proves it</th></tr></thead>
+      <tbody>
+        <tr><td>Large issuers</td><td>Agent purchases look unusual, so good customers are declined; fraud teams cannot tell an agent from a bot</td><td>The full decision service in their authorisation flow, with analyst review</td><td>Lower fraud and fewer false declines on agent purchases against a control group</td></tr>
+        <tr><td>Mid-size issuers</td><td>No team to build agent rules; they buy fraud services through a processor</td><td>The signal and decision packages, delivered through their processor</td><td>Approval rate on agent purchases, with no rise in fraud</td></tr>
+        <tr><td>Acquirers and payment providers</td><td>Merchants want agent traffic but fear chargebacks</td><td>Agent identity checks at checkout and merchant risk reports</td><td>Chargeback rate on agent-initiated orders</td></tr>
+        <tr><td>Agent platforms and wallets</td><td>Their agents' payments fail at the issuer</td><td>Registration and verification so issuers recognise their agents</td><td>Payment success rate of verified agents</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><b>Signal</b><p class="muted" style="margin:4px 0 0">Agent likelihood and agent identity on each authorisation. Entry package, easy to trial.</p></div>
+    <div class="card"><b>Decision</b><p class="muted" style="margin:4px 0 0">Full trust score with mandate checks, reasons and step-up routing.</p></div>
+    <div class="card"><b>Assurance</b><p class="muted" style="margin:4px 0 0">Analyst queue, decision records and a monthly fraud and false-decline report for risk committees.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>6. Pilot: agree success before it starts</h2>
+  <div class="tablewrap">
+    <table aria-label="Pilot acceptance criteria">
+      <thead><tr><th>Measure</th><th>How we measure it</th><th>Target to go ahead</th></tr></thead>
+      <tbody>
+        <tr><td>Fraud on agent purchases</td><td>Pilot portfolio against a control group, 90 days</td><td>At least 20% lower than control</td></tr>
+        <tr><td>False declines on agent purchases</td><td>Declines later confirmed as genuine by the cardholder</td><td>At least 15% lower than control</td></tr>
+        <tr><td>Step-up completion</td><td>Share of passkey checks completed by the cardholder</td><td>85% or more</td></tr>
+        <tr><td>Analyst workload</td><td>Average handling time per reviewed case</td><td>No higher than today</td></tr>
+        <tr><td>Control</td><td>Declines without a stated reason; decisions without a full record</td><td>Zero</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">The method comes from my AI sales work: when customer, seller and partner agreed the acceptance and return criteria at the start, pilots ran 30% to 40% shorter.</p>
+</section>
+
+<footer>Prototype by <a href="https://www.linkedin.com/in/alihanarica">Alihan Arıca</a>, November 2026. Runs entirely in the browser; no data leaves the page. Source and sales play: <a href="https://github.com/alihanarica/alihanarica/tree/main/demos/agent-payment-trust">GitHub</a>.</footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script id="engine">
+// Trust engine: deterministic, every point comes with a reason. Rules version is part of each decision record.
+var TrustEngine = (function(){
+  var RULES = {
+    version: "2026-11-29.1",
+    agent: { verified: 0, registered: 12, unknown: 35 },
+    credential: { agent_token: 0, card_on_file: 8, pan: 18 },
+    breachSeen: 30,
+    noMandate: 25, overCap: 25, categoryOutside: 30,
+    ratioHigh: 22, ratioMid: 12, velocity: 18,
+    merchantCompromised: 30, merchantNew: 8, merchantHighRisk: 10,
+    approveBelow: 25, declineFrom: 55
+  };
+  var TEXT = {
+    agent_registered: "The agent is registered but not verified",
+    agent_unknown: "The agent is not known to any trust programme",
+    cred_card_on_file: "The card is stored with the merchant, not as a token bound to the agent",
+    cred_pan: "A plain card number was used, not a token bound to the agent",
+    breach: "This card appeared in a recent breach feed",
+    no_mandate: "No cardholder mandate came with the purchase",
+    over_cap: "The amount is above the limit the cardholder set for this agent",
+    cat_outside: "The merchant category is outside what the cardholder allowed",
+    ratio_high: "The amount is more than six times this card's usual purchase",
+    ratio_mid: "The amount is more than three times this card's usual purchase",
+    velocity: "Several merchants within ten minutes, outside one mandate",
+    m_compromised: "Threat intelligence lists this merchant as recently compromised",
+    m_new: "The merchant is less than 30 days old",
+    m_highrisk: "The merchant category carries higher fraud risk",
+    hard_expired: "The cardholder's mandate has expired",
+    hard_breach_unknown: "A breached card used by an unknown agent"
+  };
+  function decide(tx){
+    var pts = [];
+    var add = function(code, p){ if (p > 0) pts.push({code: code, points: p, text: TEXT[code]}); };
+    var m = tx.mandate;
+    var mandateOk = !!m && !m.expired && tx.amount <= m.cap && m.cats.indexOf(tx.merchant.cat) >= 0;
+    // agent and credential
+    if (tx.agent.status !== "verified") add("agent_" + tx.agent.status, RULES.agent[tx.agent.status]);
+    if (tx.credential !== "agent_token") add("cred_" + tx.credential, RULES.credential[tx.credential]);
+    if (tx.breachSeen) add("breach", RULES.breachSeen);
+    // mandate
+    if (!m) add("no_mandate", RULES.noMandate);
+    else if (!m.expired) {
+      if (tx.amount > m.cap) add("over_cap", RULES.overCap);
+      if (m.cats.indexOf(tx.merchant.cat) < 0) add("cat_outside", RULES.categoryOutside);
+    }
+    // behaviour: halved when a verified agent acts inside a valid mandate
+    var damp = (mandateOk && tx.agent.status === "verified") ? 0.5 : 1;
+    var ratio = tx.amount / Math.max(1, tx.avg90);
+    if (ratio > 6) add("ratio_high", Math.round(RULES.ratioHigh * damp));
+    else if (ratio > 3) add("ratio_mid", Math.round(RULES.ratioMid * damp));
+    if (tx.merchants10m >= 3 && !(m && m.session)) add("velocity", RULES.velocity);
+    // merchant threat intelligence
+    if (tx.merchant.compromised) add("m_compromised", RULES.merchantCompromised);
+    if (tx.merchant.isNew) add("m_new", RULES.merchantNew);
+    if (tx.merchant.highRisk) add("m_highrisk", RULES.merchantHighRisk);
+    var score = Math.min(100, pts.reduce(function(s, x){ return s + x.points; }, 0));
+    var hard = null;
+    if (m && m.expired) hard = "hard_expired";
+    else if (tx.breachSeen && tx.agent.status === "unknown") hard = "hard_breach_unknown";
+    var decision = hard ? "decline" : score < RULES.approveBelow ? "approve" : score < RULES.declineFrom ? "step_up" : "decline";
+    var top = pts.slice().sort(function(a, b){ return b.points - a.points; }).slice(0, 3).map(function(x){ return x.text; });
+    if (hard) top.unshift(TEXT[hard]);
+    if (!top.length) top = ["Verified agent, purchase inside the cardholder's mandate, normal for this card"];
+    else if (decision === "approve") top.unshift(mandateOk ? "Inside the cardholder's mandate; the remaining signals are minor" : "Low overall risk; the remaining signals are minor");
+    return { id: tx.id, score: score, decision: decision, reasons: top.slice(0, 3), signals: pts, rulesVersion: RULES.version };
+  }
+  return { decide: decide, RULES: RULES };
+})();
+if (typeof module !== "undefined") module.exports = TrustEngine;
+</script>
+
+<script id="data">
+// Invented sample: one morning at a mid-size issuer. Cards are pseudonymous IDs.
+var M = {
+  sky:  {name:"SkyRoute Air", cat:"travel"},
+  har:  {name:"Harbour Hotels", cat:"travel"},
+  cab:  {name:"CityCab", cat:"travel"},
+  fresh:{name:"FreshCart", cat:"grocery"},
+  green:{name:"GreenBasket", cat:"grocery"},
+  gad:  {name:"GadgetHub", cat:"electronics"},
+  volt: {name:"VoltStore", cat:"electronics", compromised:true},
+  tix:  {name:"QuickTix", cat:"events"},
+  lux:  {name:"LuxTime Watches", cat:"jewellery", highRisk:true},
+  coin: {name:"CoinSwap", cat:"crypto", highRisk:true, isNew:true},
+  stream:{name:"StreamPlus", cat:"subscriptions"},
+  pharm:{name:"MedExpress", cat:"pharmacy"},
+  fash: {name:"ModaLane", cat:"fashion"},
+  gift: {name:"GiftCardHub", cat:"gift_cards", highRisk:true}
+};
+var A = {
+  trip:  {name:"TripPlanner", status:"verified"},
+  groc:  {name:"PantryBot", status:"verified"},
+  deal:  {name:"DealHunter", status:"registered"},
+  life:  {name:"LifeAdmin", status:"verified"},
+  shop:  {name:"ShopMate", status:"registered"},
+  unk:   {name:"Unknown agent", status:"unknown"}
+};
+var TX = [
+  {id:"T-0801", time:"08:01", card:"C-1042", agent:A.trip, merchant:M.sky,  amount:640, avg90:180, credential:"agent_token", mandate:{cap:1500, cats:["travel"], session:true}, merchants10m:3},
+  {id:"T-0802", time:"08:02", card:"C-1042", agent:A.trip, merchant:M.har,  amount:420, avg90:180, credential:"agent_token", mandate:{cap:1500, cats:["travel"], session:true}, merchants10m:3},
+  {id:"T-0803", time:"08:03", card:"C-1042", agent:A.trip, merchant:M.cab,  amount:35,  avg90:180, credential:"agent_token", mandate:{cap:1500, cats:["travel"], session:true}, merchants10m:3},
+  {id:"T-0807", time:"08:07", card:"C-2210", agent:A.groc, merchant:M.fresh,amount:86,  avg90:60,  credential:"agent_token", mandate:{cap:200, cats:["grocery"]}, merchants10m:1},
+  {id:"T-0812", time:"08:12", card:"C-3381", agent:A.deal, merchant:M.gad,  amount:1290,avg90:300, credential:"agent_token", mandate:{cap:1000, cats:["electronics"]}, merchants10m:1},
+  {id:"T-0815", time:"08:15", card:"C-4477", agent:A.unk,  merchant:M.gad,  amount:899, avg90:95,  credential:"pan", mandate:null, merchants10m:1},
+  {id:"T-0818", time:"08:18", card:"C-1188", agent:A.life, merchant:M.stream,amount:12, avg90:45,  credential:"agent_token", mandate:{cap:30, cats:["subscriptions"]}, merchants10m:1},
+  {id:"T-0821", time:"08:21", card:"C-5904", agent:A.shop, merchant:M.volt, amount:310, avg90:120, credential:"agent_token", mandate:{cap:500, cats:["electronics"]}, merchants10m:1},
+  {id:"T-0824", time:"08:24", card:"C-6120", agent:A.unk,  merchant:M.gift, amount:250, avg90:70,  credential:"pan", breachSeen:true, mandate:null, merchants10m:1},
+  {id:"T-0826", time:"08:26", card:"C-2210", agent:A.groc, merchant:M.green,amount:54,  avg90:60,  credential:"agent_token", mandate:{cap:200, cats:["grocery"]}, merchants10m:1},
+  {id:"T-0829", time:"08:29", card:"C-7033", agent:A.groc, merchant:M.lux,  amount:2400,avg90:110, credential:"agent_token", mandate:{cap:200, cats:["grocery"]}, merchants10m:1},
+  {id:"T-0833", time:"08:33", card:"C-8412", agent:A.trip, merchant:M.sky,  amount:980, avg90:140, credential:"agent_token", mandate:{cap:1200, cats:["travel"], expired:true}, merchants10m:1},
+  {id:"T-0836", time:"08:36", card:"C-1188", agent:A.life, merchant:M.pharm,amount:38,  avg90:45,  credential:"agent_token", mandate:{cap:100, cats:["pharmacy","subscriptions"]}, merchants10m:1},
+  {id:"T-0840", time:"08:40", card:"C-9051", agent:A.shop, merchant:M.fash, amount:145, avg90:90,  credential:"card_on_file", mandate:{cap:300, cats:["fashion"]}, merchants10m:1},
+  {id:"T-0843", time:"08:43", card:"C-3380", agent:A.deal, merchant:M.tix,  amount:180, avg90:75,  credential:"card_on_file", mandate:{cap:250, cats:["events"]}, merchants10m:1},
+  {id:"T-0847", time:"08:47", card:"C-4478", agent:A.unk,  merchant:M.coin, amount:500, avg90:60,  credential:"pan", mandate:null, merchants10m:4},
+  {id:"T-0851", time:"08:51", card:"C-5530", agent:A.trip, merchant:M.har,  amount:1150,avg90:160, credential:"agent_token", mandate:{cap:1500, cats:["travel"]}, merchants10m:1},
+  {id:"T-0854", time:"08:54", card:"C-6671", agent:A.groc, merchant:M.fresh,amount:72,  avg90:65,  credential:"agent_token", breachSeen:true, mandate:{cap:150, cats:["grocery"]}, merchants10m:1},
+  {id:"T-0858", time:"08:58", card:"C-7702", agent:A.life, merchant:M.stream,amount:15, avg90:30,  credential:"agent_token", mandate:{cap:30, cats:["subscriptions"]}, merchants10m:1},
+  {id:"T-0902", time:"09:02", card:"C-8815", agent:A.shop, merchant:M.gad,  amount:620, avg90:85,  credential:"agent_token", mandate:{cap:800, cats:["electronics"]}, merchants10m:1},
+  {id:"T-0905", time:"09:05", card:"C-9920", agent:A.deal, merchant:M.fash, amount:95,  avg90:80,  credential:"card_on_file", mandate:{cap:150, cats:["fashion"]}, merchants10m:3},
+  {id:"T-0909", time:"09:09", card:"C-1042", agent:A.trip, merchant:M.tix,  amount:120, avg90:180, credential:"agent_token", mandate:{cap:1500, cats:["travel"]}, merchants10m:1},
+  {id:"T-0912", time:"09:12", card:"C-2299", agent:A.groc, merchant:M.green,amount:41,  avg90:55,  credential:"agent_token", mandate:{cap:120, cats:["grocery"]}, merchants10m:1},
+  {id:"T-0916", time:"09:16", card:"C-3105", agent:A.life, merchant:M.pharm,amount:64,  avg90:50,  credential:"agent_token", mandate:{cap:100, cats:["pharmacy"]}, merchants10m:1}
+];
+if (typeof module !== "undefined") module.exports = TX;
+</script>
+
+<script>
+(function(){
+  var LABEL = {approve:"Approve", step_up:"Step-up", decline:"Decline"};
+  var CLS = {approve:"good", step_up:"warn", decline:"crit"};
+  var rows = TX.map(function(tx){ return {tx: tx, d: TrustEngine.decide(tx)}; });
+  var reviews = {};
+  var count = function(k){ return rows.filter(function(r){ return r.d.decision === k; }).length; };
+  document.getElementById("k-app").textContent = count("approve") + " of " + rows.length;
+  document.getElementById("k-step").textContent = count("step_up") + " of " + rows.length;
+  document.getElementById("k-dec").textContent = count("decline") + " of " + rows.length;
+  var fDec = document.getElementById("f-dec"), sel = null;
+
+  function record(r){
+    return JSON.stringify({
+      decision_id: r.tx.id, card: r.tx.card, agent: r.tx.agent.name, agent_status: r.tx.agent.status,
+      merchant: r.tx.merchant.name, amount_usd: r.tx.amount, score: r.d.score, decision: r.d.decision,
+      reasons: r.d.reasons, rules_version: r.d.rulesVersion, analyst_review: reviews[r.tx.id] || "pending"
+    }, null, 2);
+  }
+  function showDetail(r){
+    var d = document.getElementById("detail");
+    if (!r){ d.innerHTML = '<p class="muted">Select a row to see why the issuer decided as it did.</p>'; return; }
+    var tx = r.tx, m = tx.mandate;
+    var mtxt = !m ? "No mandate presented" : (m.expired ? "Expired mandate" : "Allows " + m.cats.join(", ") + " up to USD " + m.cap + (m.session ? ", one trip session" : ""));
+    var sig = r.d.signals.length ? r.d.signals.map(function(s){ return "<li>" + s.text + " <span class='muted'>(+" + s.points + ")</span></li>"; }).join("") : "<li>No risk points</li>";
+    var rev = reviews[tx.id];
+    d.innerHTML = "<h3>" + tx.merchant.name + " &middot; USD " + tx.amount.toLocaleString("en-GB") + "</h3>" +
+      '<div class="muted">' + tx.agent.name + " (" + tx.agent.status + ") for card " + tx.card + " &middot; risk " + r.d.score + " of 100</div>" +
+      '<div style="margin:8px 0"><span class="chip ' + CLS[r.d.decision] + '">' + LABEL[r.d.decision] + "</span></div>" +
+      "<b>Why</b><ul>" + r.d.reasons.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+      "<b>Mandate</b><p class='muted' style='margin:2px 0 8px'>" + mtxt + "</p>" +
+      "<b>All signals</b><ul>" + sig + "</ul>" +
+      (r.d.decision === "approve" ? "" : '<div style="display:flex;gap:8px;margin-bottom:8px"><button class="primary" id="b-ok">' + (rev === "confirmed" ? "Confirmed" : "Confirm decision") + '</button><button id="b-ov">' + (rev === "overridden" ? "Overridden" : "Override") + "</button></div>") +
+      '<p class="muted" style="margin:6px 0 4px">Decision record</p><div class="draft">' + record(r).replace(/</g, "&lt;") + "</div>";
+    var ok = document.getElementById("b-ok"), ov = document.getElementById("b-ov");
+    if (ok) ok.onclick = function(){ reviews[tx.id] = "confirmed"; render(); showDetail(r); };
+    if (ov) ov.onclick = function(){ reviews[tx.id] = "overridden"; render(); showDetail(r); };
+  }
+  function render(){
+    var tb = document.querySelector("#queue tbody"); tb.innerHTML = "";
+    rows.filter(function(r){ return !fDec.value || r.d.decision === fDec.value; }).forEach(function(r){
+      var tr = document.createElement("tr");
+      if (sel === r) tr.className = "sel";
+      tr.innerHTML = "<td>" + r.tx.time + "</td><td><span class='cust'>" + r.tx.agent.name + "</span></td><td><span class='cust'>" + r.tx.merchant.name + "</span></td><td class='num'>" +
+        r.tx.amount.toLocaleString("en-GB") + "</td><td><div class='bar' title='" + r.d.score + " of 100'><span style='width:" + Math.max(3, r.d.score) + "%'></span></div></td>" +
+        "<td><span class='chip " + CLS[r.d.decision] + "'>" + LABEL[r.d.decision] + "</span>" + (reviews[r.tx.id] ? " &#10003;" : "") + "</td>";
+      tr.onclick = function(){ sel = r; render(); showDetail(r); };
+      tb.appendChild(tr);
+    });
+    var n = Object.keys(reviews).length;
+    document.getElementById("review-count").textContent = n ? n + " decision" + (n > 1 ? "s" : "") + " reviewed by an analyst" : "";
+  }
+  fDec.onchange = render;
+  sel = rows[0]; render(); showDetail(rows[0]);
+
+  // ---------- value case
+  var ids = ["a-vol","a-tkt","a-fr","a-frr","a-fd","a-fdr","a-inc","a-su","a-suc","a-fee"];
+  function val(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+  function k(v){ return "USD " + Math.round(v / 1000).toLocaleString("en-GB") + "k"; }
+  function calc(f){
+    var n = val("a-vol") * 1e6, value = n * val("a-tkt");
+    var fraud = value * val("a-fr") / 100 * val("a-frr") / 100 * f;
+    var recovered = n * val("a-fd") / 100 * val("a-fdr") / 100 * f;
+    var income = recovered * val("a-tkt") * val("a-inc") / 100;
+    var stepCost = n * val("a-su") / 100 * val("a-suc");
+    var fee = val("a-fee") * 1000;
+    var gross = fraud + income - stepCost;
+    return {n:n, fraud:fraud, recovered:recovered, income:income, stepCost:stepCost, fee:fee, net:gross - fee, perTx: n ? gross / n : 0};
+  }
+  var tip = document.getElementById("tip");
+  function update(){
+    var b = calc(1);
+    var be = b.perTx > 0 ? b.fee / b.perTx / 1e6 : null;
+    var out = [
+      ["Fraud losses avoided", k(b.fraud)],
+      ["Good purchases no longer declined", Math.round(b.recovered).toLocaleString("en-GB")],
+      ["Issuer income on those purchases", k(b.income)],
+      ["Cost of step-up checks", "-" + k(b.stepCost)],
+      ["Cost of the service", "-" + k(b.fee)],
+      ["Net annual benefit", k(b.net)],
+      ["Break-even volume", be === null ? "-" : be.toFixed(1) + " million purchases"]
+    ];
+    document.getElementById("value-out").innerHTML = out.map(function(r){ return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td></tr>"; }).join("");
+    drawChart([["Low", calc(0.5).net], ["Base", b.net], ["High", calc(1.5).net]]);
+  }
+  function drawChart(data){
+    var svg = document.getElementById("chart");
+    var W = svg.clientWidth || 480, H = 190, padL = 46, padB = 26, padT = 18;
+    var vals = data.map(function(d){ return d[1] / 1000; });
+    var max = Math.max(1, Math.max.apply(null, vals)), min = Math.min(0, Math.min.apply(null, vals));
+    var y = function(v){ return padT + (max - v) / (max - min) * (H - padT - padB); };
+    var bw = Math.min(70, (W - padL) / data.length * 0.45);
+    var s = '<line x1="' + padL + '" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--rule)" stroke-width="1"/>';
+    data.forEach(function(d, i){
+      var v = vals[i], cx = padL + (W - padL) / data.length * (i + 0.5);
+      var top = y(Math.max(0, v)), bot = y(Math.min(0, v)), h = Math.max(1, bot - top);
+      s += '<rect data-i="' + i + '" x="' + (cx - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + (v < 0 ? "var(--crit)" : "var(--mid)") + '"/>';
+      s += '<rect data-i="' + i + '" x="' + (cx - bw / 2 - 8) + '" y="' + padT + '" width="' + (bw + 16) + '" height="' + (H - padT - padB) + '" fill="transparent"/>';
+      s += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + d[0] + "</text>";
+      s += '<text x="' + cx + '" y="' + (v < 0 && h >= 20 ? bot + 14 : top - 5) + '" text-anchor="middle" style="font-weight:600">' + Math.round(v) + "</text>";
+    });
+    s += '<text x="0" y="' + (padT - 4) + '">USD k</text>';
+    svg.innerHTML = s;
+    svg.querySelectorAll("rect[data-i]").forEach(function(r){
+      r.addEventListener("mousemove", function(e){
+        var d = data[+r.getAttribute("data-i")];
+        tip.textContent = d[0] + " case: net benefit " + k(d[1]) + " per year";
+        tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 30) + "px"; tip.style.opacity = 1;
+      });
+      r.addEventListener("mouseleave", function(){ tip.style.opacity = 0; });
+    });
+  }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", update); });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
+</body>
+</html>
