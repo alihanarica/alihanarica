@@ -1,0 +1,43 @@
+name: demos
+
+# Runs the test suites of the demo prototypes in this profile repository.
+on:
+  push:
+    paths:
+      - 'demos/uc-telco-revenue-at-risk/**'
+      - 'demos/uc-kyc-review-agent/**'
+      - 'demos/agent-payment-trust/**'
+      - '.github/workflows/demos.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        demo: [uc-telco-revenue-at-risk, uc-kyc-review-agent]
+    defaults:
+      run:
+        working-directory: demos/${{ matrix.demo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demos/agent-payment-trust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test

@@ -1,6 +1,6 @@
 ### Hi, I'm Alihan 👋
 
-**Enterprise AI consultant and transformation leader.** I help leadership teams turn AI from pilots into governed, measurable decision systems.
+**Senior enterprise AI consultant and transformation leader.** I help leadership teams turn AI from pilots into governed, measurable decision systems, and I build working prototypes of the ideas I advise on.
 
 - 📡 **Telecom AI & AIOps:** operational intelligence, network and customer-experience analytics
 - 🏦 **Financial services data:** KYC, data quality and compliance-ready data platforms
@@ -9,31 +9,124 @@
 - 🎓 Data Science, Columbia Engineering · Electrical & Electronics Engineering · Executive MBA
 - ✍️ Writing a book on the architecture, economics and governance of autonomous enterprise decision systems
 
-### Featured: Receivables agent
+📫 [LinkedIn](https://www.linkedin.com/in/alihanarica)
 
-**Which invoices should your collections team chase today, and why?** An AI agent that ranks every open invoice, explains each priority, drafts the next action for a person to approve, and puts a number on the value.
-
-**[Open the live demo](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-receivables-agent/index.html)** · [Read more](demos/ai-receivables-agent)
-
-[![Receivables agent worklist](demos/ai-receivables-agent/screenshot-worklist.png)](demos/ai-receivables-agent)
+---
 
 ### What I build
 
-I prototype the ideas I advise on: small, honest, working systems rather than slideware.
+Small, honest, working systems rather than slideware. Every project below runs and shows a real screenshot; most have tests or a verifier that run on GitHub Actions on every change, and each README says plainly what the project does not claim. I build with AI coding assistants; the design, review and testing are mine.
 
-| Project | What it shows |
-|---|---|
-| [**ai-adoption-scale-evidence**](demos/ai-adoption-scale-evidence) | KYC workflow adoption across four synthetic market cohorts: comparable usage, human acceptance, review effort and cost, scoped readiness evidence, and explained scale / adapt / hold / retire recommendations |
-| [**agent-payment-trust**](demos/agent-payment-trust) | Field prototype for card issuers: approve, step up or decline purchases made by AI agents, from agent identity, the cardholder's mandate, behaviour and threat intelligence, with reasons, a decision record, a value case with break-even volume, an EEMEA go-to-market view and a sales play ([live demo](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/agent-payment-trust/index.html)) |
-| [**uc-telco-revenue-at-risk**](demos/uc-telco-revenue-at-risk) | Governed agent on Databricks Unity Catalog: ranks open network incidents by enterprise revenue at risk (SLA penalties plus churn exposure) and proposes the next action, through read-only UC functions, with a column mask, row filter, decision log and pilot PRD |
-| [**uc-kyc-review-agent**](demos/uc-kyc-review-agent) | Governed KYC review agent on Unity Catalog: document extractions in a UC volume, five checks per review, clear, review or escalate, with no personal data reaching the agent, four-eyes approval and a pilot PRD |
-| [**ai-receivables-agent**](demos/ai-receivables-agent) | Field prototype: an agent that ranks overdue invoices, explains each priority and drafts the next action for a person to approve, with a value case and pilot criteria ([live demo](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-receivables-agent/index.html)) |
-| [**trading-scorer**](https://github.com/alihanarica/trading-scorer) | Streamlit dashboard scoring a stock against 15 strategies (ML, genetic algorithm, Q-learning, sentiment), with each method's limits stated openly |
-| [**jobradar**](https://github.com/alihanarica/jobradar) | Local-first job-search assistant: on-demand scanning, filtering and LLM fit scoring with a local model, no cloud API |
-| [**aegis-geo-mvp**](https://github.com/alihanarica/aegis-geo-mvp) | Satellite (Sentinel-1/2) change and vessel detection feeding a parametric risk model, with sealed, verifiable evidence certificates |
+#### AI agents for enterprise decisions
+
+*Field prototypes in this repository, all on synthetic data. Each one answers one business question and leaves the final decision to a person.*
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="demos/ai-receivables-agent"><img src="demos/ai-receivables-agent/screenshot-worklist.png" alt="Receivables agent worklist"></a><br>
+<b><a href="demos/ai-receivables-agent">Receivables agent</a></b><br>
+<i>Which invoices should collections chase today, and why?</i> Ranks every open invoice, explains each priority, drafts the next action for a person to approve and puts a number on the value.<br>
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-receivables-agent/index.html"><b>Live demo</b></a> · JavaScript, one HTML file
+</td>
+<td width="50%" valign="top">
+<a href="demos/agent-payment-trust"><img src="demos/agent-payment-trust/screenshot-queue.png" alt="Agent payment trust decision queue"></a><br>
+<b><a href="demos/agent-payment-trust">Agent payment trust</a></b><br>
+<i>Should a card issuer approve, step up or decline a purchase made by an AI agent?</i> Weighs agent identity, the cardholder's mandate, behaviour and threat intelligence, with reasons, a decision record and a break-even value case.<br>
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/agent-payment-trust/index.html"><b>Live demo</b></a> · JavaScript, Node tests
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="demos/ai-adoption-scale-evidence"><img src="demos/ai-adoption-scale-evidence/docs/portfolio-overview.svg" alt="AI adoption scale evidence portfolio overview"></a><br>
+<b><a href="demos/ai-adoption-scale-evidence">AI adoption scale evidence</a></b><br>
+<i>Is this AI workflow ready to scale, or should it adapt, hold or retire?</i> Brings usage, human acceptance, review effort, cost and readiness for four market cohorts into one evidence pack with explained recommendations.<br>
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-adoption-scale-evidence/examples/index.html"><b>Interactive demo</b></a> · Python, CI-verified output
+</td>
+<td width="50%" valign="top">
+<a href="demos/uc-telco-revenue-at-risk"><img src="demos/uc-telco-revenue-at-risk/docs/local-run.png" alt="Revenue at risk agent output"></a><br>
+<b><a href="demos/uc-telco-revenue-at-risk">Revenue at risk on Unity Catalog</a></b><br>
+<i>Which network faults put the most enterprise revenue at risk, and what should operations do first?</i> Ranks open incidents by SLA penalties plus churn exposure; the agent reads only through governed SQL functions.<br>
+Databricks Unity Catalog, SQL, DuckDB test harness
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="demos/uc-kyc-review-agent"><img src="demos/uc-kyc-review-agent/docs/local-run.png" alt="KYC review agent output"></a><br>
+<b><a href="demos/uc-kyc-review-agent">KYC review agent on Unity Catalog</a></b><br>
+<i>Which KYC reviews can be cleared today, and which need a person?</i> Five checks per review, clear, review or escalate, no personal data reaching the agent and four-eyes approval.<br>
+Databricks Unity Catalog, column masks, row filters
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
+
+#### Verification and risk engineering
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/ramsey-blueprint"><img src="https://raw.githubusercontent.com/alihanarica/ramsey-blueprint/main/docs/images/r33-explained.svg" alt="R(3,3) = 6 explained"></a><br>
+<b><a href="https://github.com/alihanarica/ramsey-blueprint">Ramsey Blueprint</a></b><br>
+<i>How do you trust a computer that says "no counterexample exists"?</i> You check its certificate. Machine-checked proofs of three classical Ramsey bounds in Lean 4, cross-checked by the formally verified CakeML checker, rebuilt from scratch in a sandbox with one command.<br>
+Lean 4, CakeML <code>cake_lpr</code>, Linux Landlock · <a href="https://github.com/alihanarica/ramsey-blueprint/releases">v1.0.1</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/morpheus"><img src="https://raw.githubusercontent.com/alihanarica/morpheus/main/docs/images/demo-run.png" alt="Morpheus demo run"></a><br>
+<b><a href="https://github.com/alihanarica/morpheus">Morpheus</a></b><br>
+<i>How do you keep an automated trading system out of traps?</i> A paper-first, fail-closed engine for new on-chain tokens: it rejects anything suspicious or incomplete, and a deterministic risk gate that no AI can override has the last word.<br>
+Python, Pydantic v2, SQLite WAL · paper mode by default
+</td>
+</tr>
+</table>
+
+#### Simulation and geospatial analysis
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/flow-lab-cfd"><img src="https://raw.githubusercontent.com/alihanarica/flow-lab-cfd/main/docs/screenshots/tb3-airflow.jpg" alt="Flow Lab CFD airflow around an aircraft"></a><br>
+<b><a href="https://github.com/alihanarica/flow-lab-cfd">Flow Lab CFD</a></b><br>
+<i>How does air flow around this shape?</i> Load a 3D model and see speed, pressure and streamlines in the browser, computed by OpenFOAM, the open-source CFD solver used in industry and research.<br>
+OpenFOAM, Three.js, Python, Docker
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/aegis-geo-mvp"><img src="https://raw.githubusercontent.com/alihanarica/aegis-geo-mvp/main/docs/screenshots/beirut-dashboard.png" alt="AegisGeo Beirut 2020 satellite analysis"></a><br>
+<b><a href="https://github.com/alihanarica/aegis-geo-mvp">AegisGeo</a></b><br>
+<i>After a disaster at a port, how much damage is there, and what does the policy pay?</i> Compares free Sentinel-1 radar and Sentinel-2 optical images from before and after, counts ships, estimates a parametric payout and seals the evidence.<br>
+Python, FastAPI, STAC, Sentinel-1/2
+</td>
+</tr>
+</table>
+
+#### Tools I built for my own use
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/trading-scorer"><img src="https://raw.githubusercontent.com/alihanarica/trading-scorer/main/docs/screenshots/strategy-scores.png" alt="Trading Score Board strategy results"></a><br>
+<b><a href="https://github.com/alihanarica/trading-scorer">Trading Score Board</a></b><br>
+<i>How does a stock look across 15 trading strategies, honestly labelled?</i> Scores Borsa Istanbul and global stocks, separates direction, execution and volatility signals, and states each method's limits. No orders, no broker.<br>
+Python, Streamlit, scikit-learn, yfinance
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/jobradar"><img src="https://raw.githubusercontent.com/alihanarica/jobradar/main/docs/screenshots/dashboard.png" alt="JobRadar dashboard"></a><br>
+<b><a href="https://github.com/alihanarica/jobradar">JobRadar</a></b><br>
+<i>Which senior roles are worth my time this week?</i> Scans public job boards on demand, filters by region and relevance, and scores postings against my profile with a local LLM. No cloud API, no automatic applications.<br>
+Python, SQLite, Ollama
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/alihanarica/sinav-hazirlik"><img src="https://raw.githubusercontent.com/alihanarica/sinav-hazirlik/main/docs/screenshots/transkript.png" alt="Sınav Hazırlık transcript screen"></a><br>
+<b><a href="https://github.com/alihanarica/sinav-hazirlik">Sınav Hazırlık</a></b><br>
+<i>An exam-prep app for Anadolu University distance-learning students.</i> Upload a course's materials once; it parses past exams, explains every option, plans study days up to the exam and calculates the transcript average. Turkish interface, runs locally.<br>
+Python, FastAPI, React
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
 
 Private work in maritime situational awareness, passive airspace sensing and network-security tooling is available on request.
 
-**Toolbox:** Python · SQL · Databricks Unity Catalog and Delta Lake · DuckDB · FastAPI · Streamlit · scikit-learn · geospatial (STAC, Sentinel) · local LLMs (Ollama) · data governance & AI risk frameworks
-
-📫 [LinkedIn](https://www.linkedin.com/in/alihanarica)
+**Toolbox:** Python · SQL · Databricks Unity Catalog and Delta Lake · DuckDB · FastAPI · Streamlit · React · scikit-learn · Lean 4 · OpenFOAM · geospatial (STAC, Sentinel) · local LLMs (Ollama) · GitHub Actions · data governance & AI risk frameworks

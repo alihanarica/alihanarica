@@ -6,6 +6,10 @@ A field prototype for telecom operators. It joins network incidents, SLA contrac
 
 > Synthetic data. This is not a Databricks product and is not connected to any operator's systems.
 
+![Local run of the same SQL and agent code on DuckDB: 30 open incidents ranked by revenue at risk, each with a proposed next action waiting for human approval](docs/local-run.png)
+
+*Real output of the local harness (`python -m telco_rar.local`), synthetic data. On Databricks the same functions run in Unity Catalog with masks, row filters and grants.*
+
 ## The problem
 
 Network operations rank incidents by technical severity. Account teams often learn about an outage when a large customer calls. The money is in other systems: the SLA penalties that will fall due, and the contracts up for renewal at accounts that keep getting hit. A partial outage at a site that carries ten Platinum contracts can cost more than a full outage at a quiet site.

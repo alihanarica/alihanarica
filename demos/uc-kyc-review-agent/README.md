@@ -6,6 +6,10 @@ A field prototype for banks. It runs the routine checks of a KYC refresh in Unit
 
 > Synthetic data. This is not a Databricks product and is not connected to any bank's systems.
 
+![Local run of the same SQL and agent code on DuckDB: 240 open reviews sorted into clear, review and escalate, each proposal waiting for a reviewer](docs/local-run.png)
+
+*Real output of the local harness (`python -m kyc_review.local`), synthetic data. On Databricks the same functions run in Unity Catalog with masks, row filters and grants.*
+
 ## The problem
 
 KYC refresh queues grow faster than teams. Most cases are routine: a valid identity document, a name and date of birth that match, a clean screening result. Analysts still open every case to confirm this, and the few cases that need judgement wait in the same queue as the rest.
