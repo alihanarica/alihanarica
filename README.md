@@ -1,12 +1,12 @@
 ### Hi, I'm Alihan 👋
 
-**Senior enterprise AI consultant and transformation leader.** I help leadership teams turn AI from pilots into governed, measurable decision systems, and I build working prototypes of the ideas I advise on.
+**Senior enterprise AI consultant and transformation leader.** I help leadership teams turn AI from pilots into governed, measurable decision systems with a business case that holds up, and I build working prototypes of the ideas I advise on.
 
+- 💼 **Commercial leadership:** business-line budget, revenue, gross profit, pricing and partnerships; proposals, RFPs and tenders with partners and systems integrators across EMEA and APAC
+- 🧭 **C-level advisory:** AI strategy, operating models and board-level business cases; presented to the Board at stc
 - 📡 **Telecom AI & AIOps:** operational intelligence, network and customer-experience analytics
 - 🏦 **Financial services data:** KYC, data quality and compliance-ready data platforms
-- 🧭 **C-level advisory:** AI strategy, operating models and board-level business cases; presented to the Board at stc
 - 🌍 Worked across Türkiye, Germany, the USA and Saudi Arabia · based in Istanbul
-- 🎓 Data Science, Columbia Engineering · Electrical & Electronics Engineering · Executive MBA
 - ✍️ Writing a book on the architecture, economics and governance of autonomous enterprise decision systems
 
 📫 [LinkedIn](https://www.linkedin.com/in/alihanarica)
@@ -40,10 +40,10 @@ Small, honest, working systems rather than slideware. Every project below runs a
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="demos/ai-adoption-scale-evidence"><img src="demos/ai-adoption-scale-evidence/docs/portfolio-overview.svg" alt="AI adoption scale evidence portfolio overview"></a><br>
-<b><a href="demos/ai-adoption-scale-evidence">AI adoption scale evidence</a></b><br>
-<i>Is this AI workflow ready to scale, or should it adapt, hold or retire?</i> Brings usage, human acceptance, review effort, cost and readiness for four market cohorts into one evidence pack with explained recommendations.<br>
-<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/ai-adoption-scale-evidence/examples/index.html"><b>Interactive demo</b></a> · Python, CI-verified output
+<a href="https://github.com/alihanarica/ai-adoption-scale-evidence"><img src="https://raw.githubusercontent.com/alihanarica/ai-adoption-scale-evidence/main/docs/scorecard.svg" alt="AI adoption scale evidence scorecard: rating and justification per market cohort"></a><br>
+<b><a href="https://github.com/alihanarica/ai-adoption-scale-evidence">AI adoption scale evidence</a></b><br>
+<i>Is this AI workflow ready to scale, or should it adapt, hold or retire?</i> Rates four market cohorts on seven policy checks (usage, human acceptance, review, value and readiness) and explains each recommendation in one paragraph.<br>
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/ai-adoption-scale-evidence/blob/main/examples/index.html"><b>Interactive demo</b></a> · Python, CI-verified output
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/alihanarica/uc-telco-revenue-at-risk"><img src="demos/uc-telco-revenue-at-risk/docs/local-run.png" alt="Revenue at risk agent output"></a><br>
@@ -70,13 +70,13 @@ Databricks Unity Catalog, column masks, row filters
 <td width="50%" valign="top">
 <a href="https://github.com/alihanarica/ramsey-blueprint"><img src="https://raw.githubusercontent.com/alihanarica/ramsey-blueprint/main/docs/images/r33-explained.svg" alt="R(3,3) = 6 explained"></a><br>
 <b><a href="https://github.com/alihanarica/ramsey-blueprint">Ramsey Blueprint</a></b><br>
-<i>How do you trust a computer that says "no counterexample exists"?</i> You check its certificate. Machine-checked proofs of three classical Ramsey bounds in Lean 4, cross-checked by the formally verified CakeML checker, rebuilt from scratch in a sandbox with one command.<br>
+<i>Can you trust a proof that only a computer can check?</i> Three known Ramsey bounds, re-checked by machine: Lean 4 checks the proofs and the formally verified CakeML checker re-checks the certificates. One command rebuilds everything in a sandbox.<br>
 Lean 4, CakeML <code>cake_lpr</code>, Linux Landlock · <a href="https://github.com/alihanarica/ramsey-blueprint/releases">v1.0.1</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/alihanarica/morpheus"><img src="https://raw.githubusercontent.com/alihanarica/morpheus/main/docs/images/demo-run.png" alt="Morpheus demo run"></a><br>
 <b><a href="https://github.com/alihanarica/morpheus">Morpheus</a></b><br>
-<i>How do you keep an automated trading system out of traps?</i> A paper-first, fail-closed engine for new on-chain tokens: it rejects anything suspicious or incomplete, and a deterministic risk gate that no AI can override has the last word.<br>
+<i>Can an automated trading system say no by default?</i> A paper-first research engine for newly listed on-chain tokens. A failed check or missing data means no trade, a deterministic risk gate that no AI component can override has the final say, and real money needs two separate manual unlocks.<br>
 Python, Pydantic v2, SQLite WAL · paper mode by default
 </td>
 </tr>
@@ -101,7 +101,9 @@ Python, FastAPI, STAC, Sentinel-1/2
 </tr>
 </table>
 
-#### Tools I built for my own use
+#### Applied tools
+
+*Local apps I use myself. The screenshots are from real runs.*
 
 <table>
 <tr>

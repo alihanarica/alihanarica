@@ -1,5 +1,7 @@
 # AI Adoption and Scale Evidence
 
+> Latest version and updates: [github.com/alihanarica/ai-adoption-scale-evidence](https://github.com/alihanarica/ai-adoption-scale-evidence)
+
 **A runnable case study for deciding where an AI workflow is ready to expand.**
 
 A KYC preparation assistant can generate more prepared reviews while creating more review work, uneven adoption or unresolved local risks. This project brings usage, human acceptance, effort, cost and readiness into one evidence pack, so an accountable owner can decide what to do next.
