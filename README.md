@@ -59,7 +59,12 @@ Databricks Unity Catalog, SQL, DuckDB test harness
 <i>Which KYC reviews can be cleared today, and which need a person?</i> Five checks per review, clear, review or escalate, no personal data reaching the agent and four-eyes approval.<br>
 Databricks Unity Catalog, column masks, row filters
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="demos/plant-production-at-risk"><img src="demos/plant-production-at-risk/screenshot-card.png" alt="Plant production at risk: maintenance priorities"></a><br>
+<b><a href="demos/plant-production-at-risk">Plant production at risk</a></b><br>
+<i>Which equipment alerts put the most production, energy and safety at risk, and what should maintenance do first?</i> Prices each alert as expected loss over 30 days, applies spares, safety class and the maintenance window, and explains every action for a planner to approve.<br>
+<a href="https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/demos/plant-production-at-risk/index.html"><b>Live demo</b></a> · JavaScript, Node tests
+</td>
 </tr>
 </table>
 

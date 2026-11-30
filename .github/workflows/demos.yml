@@ -7,6 +7,7 @@ on:
       - 'demos/uc-telco-revenue-at-risk/**'
       - 'demos/uc-kyc-review-agent/**'
       - 'demos/agent-payment-trust/**'
+      - 'demos/plant-production-at-risk/**'
       - '.github/workflows/demos.yml'
   pull_request:
   workflow_dispatch:
@@ -32,9 +33,12 @@ jobs:
       - run: python -m pytest -q tests
   javascript:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        demo: [agent-payment-trust, plant-production-at-risk]
     defaults:
       run:
-        working-directory: demos/agent-payment-trust
+        working-directory: demos/${{ matrix.demo }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
