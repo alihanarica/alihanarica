@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Retail Value Office by Alihan ARICA. AI investment decisions, stage gates, retail stock transfers and benefit reviews in one working product.">
+<title>Retail Value Office | Alihan ARICA</title>
+<style>
+:root{--navy:#122b3b;--ink:#20323c;--muted:#637681;--blue:#255d78;--bg:#f3f5f5;--border:#dce3e4;--green:#24765d;--amber:#a26a24;--red:#a14338}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}aside{background:var(--navy);color:#eaf0f2;padding:30px 20px;display:flex;flex-direction:column;gap:28px}.brand{font-size:22px;line-height:1.2;letter-spacing:-.6px;font-weight:650}.brand small{font-size:10px;letter-spacing:2px;text-transform:uppercase;display:block;color:#a7b9c1;margin-bottom:12px}.nav{display:grid;gap:8px}.nav button{border:0;background:none;color:#b9c9d0;text-align:left;border-radius:5px;padding:12px 13px;font-size:13px}.nav button[aria-current=page]{background:#294656;color:white}.nav button span{font-size:10px;display:inline-block;width:27px;color:#86a4b3}.side-bottom{margin-top:auto;color:#a7bac4;font-size:11px}.side-bottom a{color:#e3edf1}.side-line{border-top:1px solid #34505f;padding-top:18px;margin-top:20px}main{padding:27px 35px 36px;min-width:0}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:10px;color:var(--muted);font-weight:600}.top h1{font-size:27px;letter-spacing:-.8px;font-weight:650;line-height:1.2;margin:8px 0 9px}.subtitle{max-width:720px;color:var(--muted);margin:0}.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.button{padding:8px 12px;background:white;border:1px solid var(--border);border-radius:4px;color:var(--ink);font-size:12px;white-space:nowrap}.button.primary{background:var(--blue);color:white;border-color:var(--blue)}.button.slim{padding:5px 9px}.context{margin:20px 0 24px;padding:9px 13px;background:#e9eff1;display:flex;justify-content:space-between;color:#4c646f;font-size:11px;gap:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:23px}.kpi{padding:18px 20px;background:white;border:1px solid var(--border);border-radius:5px;min-height:118px}.kpi .label{color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:27px;letter-spacing:-.6px;line-height:1.3;margin:7px 0 4px;font-weight:600}.kpi small{font-size:10px;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px}.panel{background:white;border:1px solid var(--border);border-radius:5px;margin-bottom:20px;min-width:0}.panel-head{padding:18px 20px 13px;border-bottom:1px solid var(--border)}h2{font-size:16px;margin:0 0 5px;font-weight:650;letter-spacing:-.2px}h3{font-size:13px;margin:0 0 7px}.panel-head p,.fine{font-size:11px;color:var(--muted);margin:0}.panel-body{padding:18px 20px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{border-radius:3px;background:#eef2f3;color:#48606c;padding:3px 7px;display:inline-block;font-size:10px;white-space:nowrap}.tag.green{background:#e5f2eb;color:var(--green)}.tag.amber{background:#fbf1df;color:var(--amber)}.tag.red{background:#f8eae6;color:var(--red)}.rule{border-top:1px solid var(--border);margin:16px 0}.decision{border-bottom:1px solid var(--border);padding:13px 0}.decision:first-child{padding-top:0}.decision:last-child{border:0;padding-bottom:0}.decision p{font-size:12px;margin:6px 0;color:var(--muted)}.decision .money{font-size:18px;color:var(--green)}.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.metric-strip div{background:#f3f6f6;padding:10px;border-radius:3px}.metric-strip strong{display:block;font-size:18px}.metric-strip small{color:var(--muted);font-size:10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields .wide{grid-column:1/-1}label{display:block;font-size:11px;color:var(--muted)}input,select,textarea{border:1px solid #c7d3d8;background:white;color:var(--ink);padding:8px 9px;width:100%;border-radius:3px;margin-top:5px}textarea{min-height:65px;resize:vertical}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.checks label{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:12px}.checks input{width:auto;margin:0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th{font-size:10px;color:var(--muted);font-weight:500;white-space:nowrap;background:#f6f8f8;padding:12px 13px}td{padding:13px;border-top:1px solid var(--border);vertical-align:top}.initiative{font-weight:600;display:block}.quiet{font-size:10px;color:var(--muted);display:block;margin-top:3px}.selected-row{background:#edf3f6}.t-click{cursor:pointer}.t-click:hover{background:#f0f5f7}.stagebar{display:flex;gap:5px;margin-bottom:17px}.stagebar span{flex:1;border-top:3px solid #dde5e8;padding-top:6px;font-size:10px;color:var(--muted)}.stagebar .done{border-color:#75a092}.stagebar .active{border-color:var(--blue);color:var(--blue);font-weight:650}.notice{border-left:3px solid #cf9a45;background:#fcf6eb;padding:10px 12px;font-size:11px;margin:14px 0;color:#7b5928}.success{border-color:#57a17a;background:#edf7f0;color:#356648}.empty{padding:20px;color:var(--muted);font-size:12px}.progress{height:5px;background:#edf1f2;border-radius:3px;overflow:hidden;margin:8px 0}.progress span{display:block;background:#568898;height:100%}.ledger-negative{color:var(--red)}.form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:8px}.source-note{font-size:10px;color:var(--muted);margin-top:16px}.policy-list{font-size:12px;color:var(--muted);padding-left:18px}.statusbar{font-size:11px;margin-top:8px;color:var(--blue);min-height:16px}.footer{margin-top:27px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted)}dialog{max-width:600px;width:90%;border:1px solid var(--border);border-radius:7px;padding:25px;color:var(--ink)}dialog::backdrop{background:#122b3b77}.mobile-brand{display:none}.print-only{display:none}@media(max-width:1150px){main{padding:24px}.layout{grid-template-columns:185px 1fr}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.toolbar{max-width:230px}}@media(max-width:700px){.layout{display:block}aside{padding:16px}.brand{font-size:18px}.brand small,.side-bottom{display:none}.nav{grid-template-columns:repeat(4,1fr);gap:2px}.nav button{padding:9px 4px;font-size:10px;text-align:center}.nav button span{display:none}main{padding:20px 14px}.top{display:block}.toolbar{max-width:none;justify-content:flex-start;margin-top:16px}.top h1{font-size:24px}.kpi{padding:14px}.kpi strong{font-size:23px}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}.context{display:block}.context span{display:block}.footer{display:block}}@media print{aside,.toolbar,.no-print,.form-foot{display:none!important}.layout{display:block}main{padding:0}.panel{break-inside:avoid;box-shadow:none}.grid{display:block}.kpis{grid-template-columns:repeat(4,1fr)}body{font-size:11px;background:white}.print-only{display:block}input,textarea,select{border:0;padding:0}.context{margin:8px 0 15px}.footer{margin-top:12px}.top h1{font-size:22px}}
+</style></head><body>
+<div class="layout"><aside><div class="brand"><small>Alihan ARICA</small>Retail<br>Value Office<span style="display:block;font-size:11px;font-weight:400;color:#a7bac4;letter-spacing:0;margin-top:12px">AI portfolio & business decisions</span></div>
+<nav class="nav" aria-label="Ana menü"><button data-view="meeting" aria-current="page"><span>01</span>Karar gündemi</button><button data-view="portfolio"><span>02</span>AI portföyü</button><button data-view="stock"><span>03</span>Beden & stok</button><button data-view="benefits"><span>04</span>Fayda defteri</button></nav>
+<div class="side-bottom">Bir sonraki yatırım kararını,<br>işin sonucuna bağlayın.<div class="side-line">Ürün sahibi ve geliştirici<br><strong style="color:white">Alihan ARICA</strong><br><a href="https://github.com/alihanarica" target="_blank" rel="noopener">GitHub portföyü ↗</a></div></div></aside>
+<main><header class="top"><div><div class="eyebrow">Retail AI operating review</div><h1 id="page-title">Bir sonraki kararı netleştirin.</h1><p class="subtitle" id="page-subtitle">Yatırım, sorumluluk ve sonuç; aynı çalışma masasında.</p></div><div class="toolbar"><button class="button" id="export-json">Çalışmayı indir</button><button class="button" id="import-btn">JSON yükle</button><button class="button" id="print">Karar notu</button><button class="button primary" id="help">Nasıl kullanılır?</button><input type="file" id="import-file" accept="application/json,.json" hidden></div></header>
+<div class="context"><span id="context-label">Örnek perakende portföyü · TRY · 07 Aralık 2026</span><span>Yerel çalışma alanı · Kaydetme ve aktarım kullanıcı kontrolünde</span></div>
+<div id="view"></div><div role="status" aria-live="polite" class="statusbar" id="status"></div>
+<footer class="footer"><span>Retail Value Office / Alihan ARICA © 2026</span><span>İş kararı → uygulama → benimseme → finansal değerlendirme</span></footer></main></div>
+<dialog id="help-dialog"><h2>Bir çalışma toplantısında kullanın.</h2><ol class="policy-list"><li><b>Karar gündemi:</b> yatırım bütçesi ve teslimat kapasitesini belirleyin. Hazır girişimler içinden ilk yıl nakit katkısını en yüksek tutan kombinasyonu görün.</li><li><b>AI portföyü:</b> bir girişim seçin; iş sahibi, başlangıç ölçümü ve kontrol durumlarını düzenleyin. Eksik koşullar aşama geçişini durdurur.</li><li><b>Beden & stok:</b> mağaza, ürün ve beden bazında transfer adaylarını inceleyin. Kaynak mağazanın talebi ve koruma stoğu korunur; lojistik maliyeti hesaba katılır.</li><li><b>Fayda defteri:</b> beklenen değer, ölçülen kapasite ve finans tarafından incelenen nakit katkısını ayrı görün.</li></ol><p class="fine">Başlangıç çalışma alanındaki girişimler, stoklar, kişiler ve tutarlar örnek iş verileridir. Kendi çalışma alanınızı JSON ile yükleyebilirsiniz. Arayüz model çağrısı yapmaz; kayıtlı kurallar ve veri girdileriyle hesaplar. Kaydedilen kararlar bu çalışma alanına aittir.</p><div class="form-foot"><button class="button" id="reset">Başlangıç verisine dön</button><button class="button primary" id="close-help">Başla</button></div></dialog>
+<script>
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.RetailValue = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  const stages = ['Discovery', 'Design', 'POC', 'Live'];
+  function number(value, name, min=0, max=1e12) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) throw Error(name+' is outside its allowed range');
+    return value;
+  }
+  function text(value, name) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 4000) throw Error(name+' is required');
+    return value;
+  }
+  function unique(items) { return new Set(items).size === items.length; }
+  function economics(p) {
+    const e = p.economics;
+    ['annualBenefit','annualRunCost','implementationCost','adoption','cashCapture','capacityHours','hourlyCost'].forEach(k=>number(e[k],k,0,['adoption','cashCapture'].includes(k)?1:1e12));
+    const cashBenefit = e.annualBenefit * e.adoption;
+    const capacityValue = e.capacityHours * e.hourlyCost * e.adoption;
+    const cashFromCapacity = capacityValue * e.cashCapture;
+    const annualNet = cashBenefit + cashFromCapacity - e.annualRunCost;
+    const firstYearNet = annualNet - e.implementationCost;
+    const paybackMonths = annualNet > 0 ? e.implementationCost / (annualNet / 12) : null;
+    return {cashBenefit,capacityValue,cashFromCapacity,annualNet,firstYearNet,paybackMonths};
+  }
+  function gate(p, target) {
+    if (!stages.includes(target)) throw Error('Unknown stage');
+    const from = stages.indexOf(p.stage), to = stages.indexOf(target);
+    if (from < 0) throw Error('Unknown current stage');
+    const missing=[];
+    if (to !== from+1) missing.push('Move one stage forward at a time');
+    if (to>=1) {
+      if (!p.owner.trim()) missing.push('Name the business owner');
+      if (!p.baseline.trim()) missing.push('Define the baseline');
+      if (!p.successMetric.trim()) missing.push('Define success and its measurement');
+    }
+    if (to>=2) {
+      if (!p.controls.data) missing.push('Data access review');
+      if (!p.controls.privacy) missing.push('Privacy / legal review');
+      if (!p.controls.security) missing.push('Security review');
+      if (!p.controls.finance) missing.push('Finance review');
+      if (!p.buildBuy.trim()) missing.push('Record build / buy / reuse decision');
+    }
+    if (to>=3) {
+      if (!p.controls.acceptance) missing.push('Business acceptance');
+      if (!p.controls.handover) missing.push('Support and handover owner');
+      if (!p.measurement || p.measurement.pocAccepted!==true) missing.push('POC result accepted by the process owner');
+    }
+    return {allowed:missing.length===0,missing};
+  }
+  function moveStage(p, target, actor, now) {
+    text(actor,'Decision owner');
+    const outcome=gate(p,target);
+    if (!outcome.allowed) return {changed:false,project:p,...outcome};
+    const project=JSON.parse(JSON.stringify(p));
+    project.history.push({at:now,actor,from:p.stage,to:target});
+    project.stage=target;
+    return {changed:true,project,allowed:true,missing:[]};
+  }
+  function benefit(p) {
+    const m=p.measurement;
+    if (p.stage!=='Live' || !m || !Object.hasOwn(m,'volume')) return null;
+    ['volume','baselinePerUnit','currentPerUnit','unitValue','periodCost','targetNet'].forEach(k=>number(m[k],k));
+    number(m.attribution,'attribution',0,1);
+    if (!Number.isInteger(m.volume)) throw Error('volume must be a whole number');
+    const gross=(m.baselinePerUnit-m.currentPerUnit)*m.volume*m.unitValue;
+    const attributable=gross*m.attribution;
+    const net=attributable-m.periodCost;
+    if(!['cash','contribution','capacity'].includes(m.kind) || typeof m.financeReviewed!=='boolean' || typeof m.pocAccepted!=='boolean')throw Error('Invalid benefit classification');
+    text(m.period,'Measurement period');
+    if(m.financeReviewed)text(m.reviewedBy,'Finance review owner');
+    return {gross,attributable,net,target:m.targetNet,variance:net-m.targetNet,financeReviewed:m.financeReviewed,period:m.period,kind:m.kind};
+  }
+  function allocate(projects, budget, days) {
+    number(budget,'Budget'); number(days,'Delivery days');
+    // Exact subset search for a small review meeting, not a fabricated weighted score.
+    const eligible=projects.filter(p=>p.stage==='Design' && gate(p,'POC').allowed && economics(p).firstYearNet>0);
+    if (eligible.length>20) throw Error('Use at most 20 eligible initiatives per allocation review');
+    let best={ids:[],cost:0,days:0,value:0};
+    for(let mask=0;mask<2**eligible.length;mask++) {
+      let cost=0,effort=0,value=0; const ids=[];
+      eligible.forEach((p,i)=>{if(mask & (2**i)){cost+=p.economics.implementationCost; effort+=p.deliveryDays; value+=economics(p).firstYearNet; ids.push(p.id);}});
+      if(cost<=budget && effort<=days && (value>best.value || (value===best.value && cost<best.cost))) best={ids,cost,days:effort,value};
+    }
+    return {...best,eligible:eligible.map(p=>p.id),excluded:projects.filter(p=>p.stage==='Design'&&(!gate(p,'POC').allowed||economics(p).firstYearNet<=0)).map(p=>({id:p.id,reasons:[...gate(p,'POC').missing,...(economics(p).firstYearNet<=0?['Outside the positive first-year cash mandate']:[])]}))};
+  }
+  function transfers(rows, policy) {
+    number(policy.fixedFreight,'Fixed freight'); number(policy.unitFreight,'Unit freight');
+    number(policy.safetyUnits,'Safety units'); number(policy.maxAgeDays,'Maximum data age',0,365);
+    if (!Number.isInteger(policy.safetyUnits)) throw Error('Safety units must be whole');
+    if (!Number.isFinite(Date.parse(policy.asOf))) throw Error('Review date is invalid');
+    const clean=rows.map(r=>{
+      ['id','store','sku','size'].forEach(k=>text(r[k],k));
+      ['stock','reserved','demand','margin'].forEach(k=>number(r[k],k));
+      ['stock','reserved','demand'].forEach(k=>{if(!Number.isInteger(r[k]))throw Error(k+' must be a whole number');});
+      number(r.sellProbability,'Sell probability',0,1);
+      number(r.donorLossProbability,'Donor opportunity probability',0,1);
+      if(r.reserved>r.stock) throw Error('Reserved units exceed stock');
+      const age=(Date.parse(policy.asOf)-Date.parse(r.observedAt))/86400000;
+      const usable=Number.isFinite(age)&&age>=0&&age<=policy.maxAgeDays;
+      const available=r.stock-r.reserved;
+      return {...r,usable,available,surplus:Math.max(0,available-r.demand-policy.safetyUnits),deficit:Math.max(0,r.demand-available)};
+    });
+    if(!unique(clean.map(r=>r.id)) || !unique(clean.map(r=>[r.store,r.sku,r.size].join('|'))))throw Error('Duplicate stock record');
+    const donors=new Map(clean.map(r=>[r.id,r.surplus]));
+    const receivers=new Map(clean.map(r=>[r.id,r.deficit]));
+    const candidates=[];
+    for(const from of clean)for(const to of clean) {
+      if(from.usable&&to.usable&&from.store!==to.store&&from.sku===to.sku&&from.size===to.size&&from.surplus>0&&to.deficit>0) {
+        const unitValue=to.margin*to.sellProbability-from.margin*from.donorLossProbability-policy.unitFreight;
+        candidates.push({from,to,unitValue});
+      }
+    }
+    candidates.sort((a,b)=>b.unitValue-a.unitValue || a.from.id.localeCompare(b.from.id) || a.to.id.localeCompare(b.to.id));
+    const recommendations=[];
+    for(const c of candidates) {
+      const qty=Math.min(donors.get(c.from.id),receivers.get(c.to.id));
+      const expectedMargin=qty*c.to.margin*c.to.sellProbability;
+      const donorOpportunity=qty*c.from.margin*c.from.donorLossProbability;
+      const freight=qty*policy.unitFreight+policy.fixedFreight;
+      const net=expectedMargin-donorOpportunity-freight;
+      if(qty>0&&net>0){
+        donors.set(c.from.id,donors.get(c.from.id)-qty);
+        receivers.set(c.to.id,receivers.get(c.to.id)-qty);
+        recommendations.push({id:c.from.id+'>'+c.to.id,from:c.from.store,to:c.to.store,sku:c.to.sku,size:c.to.size,qty,expectedMargin,donorOpportunity,freight,net,
+          protectedUnits:c.from.demand+policy.safetyUnits,
+          reason:`${c.to.store}: ${c.to.deficit} units of expected demand exceed available stock. Protect ${c.from.demand+policy.safetyUnits} units at ${c.from.store}; transfer ${qty}.`});
+      }
+    }
+    return {recommendations,excluded:clean.filter(r=>!r.usable).map(r=>r.id),totalNet:recommendations.reduce((s,r)=>s+r.net,0),units:recommendations.reduce((s,r)=>s+r.qty,0)};
+  }
+  function validateWorkspace(w) {
+    if(!w || w.schemaVersion!==1 || !Array.isArray(w.projects) || w.projects.length>20 || !Array.isArray(w.stock) || w.stock.length>200)throw Error('Unsupported workspace');
+    if(w.currency!=='TRY')throw Error('This workspace uses TRY; convert every monetary input before import');
+    text(w.label,'Workspace label');
+    if(!unique(w.projects.map(p=>p.id))) throw Error('Duplicate project');
+    w.projects.forEach(p=>{
+      ['id','title','function'].forEach(k=>text(p[k],k));
+      ['owner','baseline','successMetric','buildBuy'].forEach(k=>{if(typeof p[k]!=='string'||p[k].length>4000)throw Error('Invalid '+k);});
+      if(!stages.includes(p.stage))throw Error('Unknown stage');
+      number(p.deliveryDays,'Delivery days',1,5000);
+      if(!p.controls||!['data','privacy','security','finance','acceptance','handover'].every(k=>typeof p.controls[k]==='boolean'))throw Error('Invalid controls');
+      if(!Array.isArray(p.history)||p.history.length>500||p.history.some(h=>typeof h.actor!=='string'||typeof h.at!=='string'||!stages.includes(h.to)||!stages.includes(h.from)))throw Error('Invalid decision history');
+      economics(p); benefit(p);
+    });
+    transfers(w.stock,w.policy);
+    if(!Array.isArray(w.transferDecisions)||w.transferDecisions.length>500||w.transferDecisions.some(d=>typeof d.id!=='string'||typeof d.actor!=='string'||typeof d.at!=='string'||!['approve','decline'].includes(d.decision)))throw Error('Invalid transfer decisions');
+    return JSON.parse(JSON.stringify(w));
+  }
+  function csvCell(v) {
+    let s=String(v??''); if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  function portfolioCSV(projects) {
+    const rows=[['id','initiative','function','stage','business_owner','first_year_net_cash_TRY','annual_capacity_value_TRY','delivery_days']];
+    projects.forEach(p=>{const e=economics(p);rows.push([p.id,p.title,p.function,p.stage,p.owner,e.firstYearNet,e.capacityValue,p.deliveryDays]);});
+    return rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  }
+  return {stages,economics,gate,moveStage,benefit,allocate,transfers,validateWorkspace,portfolioCSV};
+});
+
+</script>
+<script>
+(function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.RetailSeed=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const controls=(ok=true)=>({data:ok,privacy:ok,security:ok,finance:ok,acceptance:false,handover:false});
+  const base={owner:'Retail planning lead',baseline:'Weekly size availability and transfer cost',successMetric:'Net contribution per approved transfer; protect donor demand',buildBuy:'Reuse existing planning data; build the decision worklist',history:[]};
+  const economics=(benefit,cost,run,adoption=.8,hours=0)=>({annualBenefit:benefit,implementationCost:cost,annualRunCost:run,adoption,cashCapture:0,capacityHours:hours,hourlyCost:500});
+  return {schemaVersion:1,label:'Örnek perakende portföyü',currency:'TRY',
+    projects:[
+      {...base,id:'R01',title:'Beden bulunurluğu ve transfer',function:'Retail',stage:'Design',deliveryDays:35,controls:controls(),economics:economics(1800000,420000,210000)},
+      {...base,id:'R02',title:'İade nedeni ve çözüm iş listesi',function:'E-commerce',owner:'E-commerce operations lead',baseline:'Returns by reason; review effort; resolution cost',successMetric:'Resolved exceptions; handling cost; repeat contacts',stage:'Design',deliveryDays:25,controls:{...controls(),privacy:false},economics:economics(1250000,300000,180000)},
+      {...base,id:'R03',title:'Tedarikçi teslimat istisnaları',function:'Sourcing',owner:'Sourcing operations lead',baseline:'Late orders and expediting cost',successMetric:'Earlier exception decisions; avoidable expedite cost',stage:'Design',deliveryDays:28,controls:controls(),economics:economics(1300000,280000,190000)},
+      {...base,id:'R04',title:'Ürün içeriği inceleme akışı',function:'Merchandising',owner:'Merchandising operations lead',baseline:'Accepted product descriptions per reviewer hour',successMetric:'Acceptance; reviewer time; publishing errors',stage:'Discovery',deliveryDays:20,controls:controls(false),economics:economics(0,160000,70000,.7,1300)},
+      {...base,id:'R05',title:'Fatura istisnası hazırlığı',function:'Finance',owner:'Finance operations lead',baseline:'10 minutes per accepted invoice review',successMetric:'Review effort and operating cost in the review period',stage:'Live',deliveryDays:22,controls:{...controls(),acceptance:true,handover:true},economics:economics(720000,200000,120000,.85),measurement:{volume:900,baselinePerUnit:10,currentPerUnit:6,unitValue:8,attribution:.75,periodCost:14000,targetNet:10000,period:'November 2026',kind:'capacity',financeReviewed:false,pocAccepted:true}},
+      {...base,id:'R06',title:'Mağaza bilgi asistanı',function:'Store operations',owner:'Store operations lead',baseline:'Escalation effort and accepted answers per eligible task',successMetric:'Accepted task completion and review burden',stage:'POC',deliveryDays:30,controls:controls(),economics:economics(900000,320000,160000,.65,800),measurement:{pocAccepted:false}}
+    ],
+    stock:[
+      {id:'S01',store:'North Store',sku:'DEN-101',size:'30',stock:21,reserved:2,demand:7,margin:720,sellProbability:.75,donorLossProbability:.08,observedAt:'2026-12-07'},
+      {id:'S02',store:'City Store',sku:'DEN-101',size:'30',stock:2,reserved:1,demand:9,margin:720,sellProbability:.85,donorLossProbability:.08,observedAt:'2026-12-07'},
+      {id:'S03',store:'West Store',sku:'DEN-101',size:'30',stock:13,reserved:1,demand:6,margin:720,sellProbability:.75,donorLossProbability:.10,observedAt:'2026-12-07'},
+      {id:'S04',store:'South Store',sku:'DEN-101',size:'30',stock:1,reserved:0,demand:6,margin:720,sellProbability:.80,donorLossProbability:.10,observedAt:'2026-12-07'},
+      {id:'S05',store:'North Store',sku:'DEN-101',size:'32',stock:4,reserved:1,demand:8,margin:720,sellProbability:.80,donorLossProbability:.08,observedAt:'2026-12-07'},
+      {id:'S06',store:'West Store',sku:'DEN-101',size:'32',stock:18,reserved:2,demand:6,margin:720,sellProbability:.75,donorLossProbability:.08,observedAt:'2026-12-07'},
+      {id:'S07',store:'City Store',sku:'TOP-207',size:'M',stock:2,reserved:0,demand:9,margin:260,sellProbability:.80,donorLossProbability:.10,observedAt:'2026-12-07'},
+      {id:'S08',store:'West Store',sku:'TOP-207',size:'M',stock:20,reserved:1,demand:6,margin:260,sellProbability:.75,donorLossProbability:.12,observedAt:'2026-11-20'}
+    ],
+    policy:{asOf:'2026-12-07',fixedFreight:150,unitFreight:25,safetyUnits:3,maxAgeDays:7},
+    transferDecisions:[]
+  };
+});
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const E=window.RetailValue, seed=window.RetailSeed;
+  let workspace=E.validateWorkspace(seed), view='meeting', selected='R01', budget=650000, days=60;
+  const $=s=>document.querySelector(s);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=v=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0,style:'currency',currency:'TRY'}).format(v);
+  const num=v=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:1}).format(v);
+  const short=v=>Math.abs(v)>=1e6?num(v/1e6)+' mn ₺':Math.abs(v)>=1e3?num(v/1e3)+' bin ₺':money(v);
+  const stage={Discovery:'Keşif',Design:'Tasarım',POC:'POC',Live:'Canlı'};
+  const area={'Retail':'Mağazacılık','E-commerce':'E-ticaret','Sourcing':'Tedarik','Merchandising':'Ürün yönetimi','Finance':'Finans','Store operations':'Mağaza operasyonu'};
+  const names={R01:'Beden bulunurluğu ve transfer',R02:'İade nedeni ve çözüm iş listesi',R03:'Tedarikçi teslimat istisnaları',R04:'Ürün içeriği inceleme akışı',R05:'Fatura istisnası hazırlığı',R06:'Mağaza bilgi asistanı'};
+  const title=p=>p.title;
+  const reasonMap={'Move one stage forward at a time':'Bir sonraki aşamaya geçin','Name the business owner':'İş sahibi gerekli','Define the baseline':'Başlangıç ölçümü gerekli','Define success and its measurement':'Başarı ölçütü gerekli','Data access review':'Veri erişimi incelemesi','Privacy / legal review':'Gizlilik / hukuk incelemesi','Security review':'Güvenlik incelemesi','Finance review':'Finans incelemesi','Record build / buy / reuse decision':'Yap / al / yeniden kullan kararı','Business acceptance':'İş birimi kabulü','Support and handover owner':'Destek ve devir sorumlusu','POC result accepted by the process owner':'POC sonucu iş sahibi tarafından kabul edilmeli','Outside the positive first-year cash mandate':'İlk yıl pozitif nakit katkısı kapsamının dışında'};
+  const rtext=r=>reasonMap[r]||r;
+  const badge=(s,cls='')=>`<span class="tag ${cls}">${esc(s)}</span>`;
+  const project=()=>workspace.projects.find(p=>p.id===selected)||workspace.projects[0];
+  const status=s=>{$('#status').textContent=s;};
+  function stats(){
+    const live=workspace.projects.filter(p=>p.stage==='Live');
+    const measured=live.map(p=>E.benefit(p)).filter(Boolean);
+    // Realised cash is a separate class; never add labour-capacity estimates to it.
+    const cash=measured.filter(m=>m.financeReviewed&&['cash','contribution'].includes(m.kind)).reduce((s,m)=>s+m.net,0);
+    const blocked=workspace.projects.filter(p=>p.stage==='Design'&&!E.gate(p,'POC').allowed).length;
+    return {live:live.length,cash,blocked,measured};
+  }
+  function kpis(cards){return '<section class="kpis">'+cards.map(c=>`<div class="kpi"><span class="label">${esc(c[0])}</span><strong>${esc(c[1])}</strong><small>${esc(c[2])}</small></div>`).join('')+'</section>';}
+  function render(){
+    const headings={meeting:['Bir sonraki kararı netleştirin.','Yatırım bütçesi, teslimat kapasitesi ve aşama koşullarını birlikte değerlendirin.'],portfolio:['Fikirden canlı iş akışına.','Girişimlerin sahibi, ölçüsü ve geçiş koşulları tek görünümde.'],stock:['Beden var. Doğru mağazada mı?','Talebi karşılayın; kaynak mağazanın stoğunu ve transfer ekonomisini koruyun.'],benefits:['Planlanan değer. Ölçülen sonuç.','Nakit katkısı, iş gücü kapasitesi ve finans incelemesini ayrı takip edin.']};
+    $('#page-title').textContent=headings[view][0]; $('#page-subtitle').textContent=headings[view][1];
+    document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));
+    $('#context-label').textContent=`${workspace.label||'Perakende çalışma alanı'} · TRY · Değerlendirme: ${workspace.policy.asOf}`;
+    const s=stats();
+    $('#view').innerHTML=view==='meeting'?meeting(s):view==='portfolio'?portfolio():view==='stock'?stock():benefits(s);
+    bindView();
+  }
+  function meeting(s){
+    const allocation=E.allocate(workspace.projects,budget,days);
+    const picked=workspace.projects.filter(p=>allocation.ids.includes(p.id));
+    return kpis([['AI girişimi',workspace.projects.length,'Tüm fonksiyonlar'],['Yatırım önerisi',short(allocation.value),'12 aylık net nakit varsayımı'],['Geçişi bekleyen',s.blocked,'Eksik kontrol veya iş tanımı'],['Finans incelenmiş nakit',short(s.cash),'Kapasite değeri hariç']])+`<div class="grid"><section class="panel"><div class="panel-head"><h2>AI Çalışma Grubu / yatırım gündemi</h2><p>Pozitif ilk yıl nakit katkısı hedefiyle, bütçe ve iş günü kısıtları altında tam kombinasyon taraması.</p></div><div class="panel-body"><div class="fields"><label>Yatırım bütçesi (₺)<input id="budget" type="number" min="0" max="1000000000" value="${budget}"></label><label>Teslimat kapasitesi (iş günü)<input id="days" type="number" min="0" max="5000" value="${days}"></label></div><div class="metric-strip"><div><small>Ayrılan bütçe</small><strong>${short(allocation.cost)}</strong></div><div><small>Ayrılan iş günü</small><strong>${allocation.days} / ${days}</strong></div><div><small>Seçilen girişim</small><strong>${allocation.ids.length}</strong></div></div>${picked.map(p=>`<article class="decision"><div class="row"><h3>${esc(title(p))}</h3>${badge('Yatırım adayı','green')}</div><p>${esc(area[p.function]||p.function)} · ${esc(p.owner)} · ${p.deliveryDays} iş günü</p><div class="row"><span class="money">${short(E.economics(p).firstYearNet)}</span><button class="button slim" data-open="${esc(p.id)}">İş dosyasını aç →</button></div><span class="quiet">İlk yıl net nakit varsayımı; gerçekleşme kaydı ayrı tutulur.</span></article>`).join('')||'<p class="empty">Bu bütçe ve kapasitede seçilen girişim yok. Koşulları veya kapsamı gözden geçirin.</p>'}<p class="source-note">Amaç: ilk yıl net nakit katkısı. Uyum, kalite veya yetkinlik yatırımları ayrıca iş sahibi ve komite kararıyla değerlendirilebilir.</p></div></section><div><section class="panel"><div class="panel-head"><h2>Karar öncesi tamamlanacaklar</h2><p>Yüksek fayda tahmini, eksik kontrolü geçersiz kılmaz.</p></div><div class="panel-body">${allocation.excluded.map(x=>{const p=workspace.projects.find(p=>p.id===x.id);return `<article class="decision"><div class="row"><h3>${esc(title(p))}</h3>${badge('Bekliyor','amber')}</div><p>${x.reasons.map(r=>esc(rtext(r))).join(' · ')}</p><button class="button slim" data-open="${esc(p.id)}">Sorumluluk ve koşullar →</button></article>`;}).join('')||'<p class="fine">Tasarım aşamasındaki tüm girişimlerin kontrol koşulları tamam.</p>'}</div></section><section class="panel"><div class="panel-head"><h2>Toplantıdan çıkacak üç karar</h2></div><div class="panel-body"><ol class="policy-list" style="margin:0"><li>Hangi girişime bütçe ve teslimat kapasitesi ayrılacak?</li><li>Hangi eksik koşulun sahibi, bir sonraki toplantıya kadar neyi tamamlayacak?</li><li>Canlı iş akışının ölçülen sonucu, bir sonraki yatırımı destekliyor mu?</li></ol></div></section></div></div>`;
+  }
+  function portfolio(){
+    const p=project(); if(!p)return '<div class="empty">Çalışma alanında girişim bulunmuyor.</div>';
+    const e=E.economics(p), next=E.stages[E.stages.indexOf(p.stage)+1], g=next?E.gate(p,next):null;
+    const controlLabels={data:'Veri erişimi',privacy:'Gizlilik / hukuk',security:'Güvenlik',finance:'Finans',acceptance:'İş birimi kabulü',handover:'Destek ve devir'};
+    return `<div class="grid"><section class="panel"><div class="panel-head"><h2>Girişim portföyü</h2><p>Bir girişimi seçerek iş dosyasını açın.</p></div><div class="table-wrap"><table><thead><tr><th>Girişim / fonksiyon</th><th>Aşama</th><th>İlk yıl net nakit</th></tr></thead><tbody>${workspace.projects.map(item=>`<tr class="t-click ${item.id===p.id?'selected-row':''}" data-select="${esc(item.id)}" tabindex="0" role="button" aria-label="${esc(title(item))}"><td><span class="initiative">${esc(title(item))}</span><span class="quiet">${esc(area[item.function]||item.function)} · ${esc(item.id)}</span></td><td>${badge(stage[item.stage],item.stage==='Live'?'green':'')}</td><td>${short(E.economics(item).firstYearNet)}</td></tr>`).join('')}</tbody></table></div><div class="panel-body"><button class="button" id="csv-export">Portföy CSV indir</button><p class="source-note">Tahminler: sabit 12 aylık işletim dönemi, benimseme oranıyla düzeltilmiş fayda ve tam yıllık işletim maliyeti.</p></div></section><section class="panel"><div class="panel-head"><div class="row"><h2>${esc(title(p))}</h2>${badge(p.id)}</div></div><div class="panel-body"><div class="stagebar">${E.stages.map((v,i)=>`<span class="${v===p.stage?'active':i<E.stages.indexOf(p.stage)?'done':''}">${stage[v]}</span>`).join('')}</div><form id="project-form"><div class="fields"><label class="wide">İş sahibi<input name="owner" value="${esc(p.owner)}" maxlength="250" required></label><label class="wide">Başlangıç ölçümü<textarea name="baseline" required>${esc(p.baseline)}</textarea></label><label class="wide">Başarı ölçütü<textarea name="successMetric" required>${esc(p.successMetric)}</textarea></label><label class="wide">Yap / satın al / yeniden kullan kararı<textarea name="buildBuy">${esc(p.buildBuy)}</textarea></label><label>Yıllık doğrudan katkı varsayımı (₺)<input type="number" min="0" max="1000000000000" name="annualBenefit" value="${p.economics.annualBenefit}" required></label><label>İlk yatırım (₺)<input type="number" min="0" max="1000000000000" name="implementationCost" value="${p.economics.implementationCost}" required></label><label>Yıllık işletim maliyeti (₺)<input type="number" min="0" max="1000000000000" name="annualRunCost" value="${p.economics.annualRunCost}" required></label><label>Benimseme varsayımı (%)<input type="number" min="0" max="100" name="adoption" value="${p.economics.adoption*100}" required></label></div><div class="checks">${Object.entries(controlLabels).map(([k,label])=>`<label><input type="checkbox" name="${k}" ${p.controls[k]?'checked':''}>${label}</label>`).join('')}${p.stage==='POC'?`<label><input type="checkbox" name="pocAccepted" ${p.measurement?.pocAccepted?'checked':''}>POC sonucu iş sahibi tarafından kabul edildi</label>`:''}</div><div class="form-foot"><span class="fine">Kayıtlar, bu çalışma alanındaki karar beyanlarıdır.</span><button class="button primary" type="submit">İş dosyasını güncelle</button></div></form><div class="rule"></div><div class="metric-strip"><div><small>İlk yıl net nakit</small><strong>${short(e.firstYearNet)}</strong></div><div><small>Ayrı kapasite değeri</small><strong>${short(e.capacityValue)}</strong></div><div><small>Geri ödeme</small><strong>${e.paybackMonths===null?'—':num(e.paybackMonths)+' ay'}</strong></div></div>${g?`<div class="notice ${g.allowed?'success':''}">${g.allowed?'Aşama koşulları tamam. Karar sahibi bir sonraki geçişi kaydedebilir.':g.missing.map(r=>esc(rtext(r))).join('<br>')}</div><label>Geçiş kararını kaydeden kişi<input id="stage-actor" maxlength="250" placeholder="Ad / görev"></label><button class="button primary" id="advance" ${g.allowed?'':'disabled'} style="margin-top:10px">${stage[next]} aşamasına geçir</button>`:'<div class="notice success">Canlı iş akışı. Sonuç değerlendirmesi fayda defterinde.</div>'}<div class="rule"></div><h3>Aşama kararları</h3>${p.history.length?p.history.map(h=>`<p class="fine">${esc(h.at)} · ${esc(h.actor)} · ${esc(stage[h.from])} → ${esc(stage[h.to])}</p>`).join(''):'<p class="fine">Bu oturumda kaydedilmiş aşama geçişi yok.</p>'}</div></section></div>`;
+  }
+  function basis(r){return JSON.stringify({recommendation:r,policy:workspace.policy});}
+  function decisionFor(r){return [...workspace.transferDecisions].reverse().find(d=>d.id===r.id&&d.basis===basis(r));}
+  function stock(){
+    const result=E.transfers(workspace.stock,workspace.policy);
+    const approved=result.recommendations.filter(r=>decisionFor(r)?.decision==='approve');
+    return kpis([['Transfer adayı',result.recommendations.length,'Ürün ve beden aynı kalır'],['Önerilen adet',result.units,'Koruma stoğu sonrası'],['Beklenen net katkı',short(result.totalNet),'Taşıma ve kaynak fırsat maliyeti sonrası'],['Kararı kaydedilen',approved.length,'Onay beyanı · işlem emri gönderilmez']])+`<section class="panel"><div class="panel-head"><h2>Mağazalar arası karar listesi</h2><p>Her satır, aynı ürün ve beden için stok koruması ve katkı hesabıyla oluşturulur.</p></div><div class="panel-body"><div class="fields" style="grid-template-columns:repeat(4,1fr)"><label>Transfer sabit maliyeti (₺)<input id="fixed-freight" type="number" min="0" max="1000000" value="${workspace.policy.fixedFreight}"></label><label>Adet başı taşıma (₺)<input id="unit-freight" type="number" min="0" max="100000" value="${workspace.policy.unitFreight}"></label><label>Ek koruma stoğu (adet)<input id="safety-units" type="number" min="0" max="10000" step="1" value="${workspace.policy.safetyUnits}"></label><label>Kararı kaydeden kişi<input id="transfer-actor" placeholder="Planlama sorumlusu" maxlength="250"></label></div>${result.excluded.length?`<div class="notice">${result.excluded.length} stok kaydı veri yaşı nedeniyle kapsam dışında: ${result.excluded.map(esc).join(', ')}. İnceleme tarihi ${esc(workspace.policy.asOf)}; azami veri yaşı ${workspace.policy.maxAgeDays} gün.</div>`:''}</div><div class="table-wrap"><table><thead><tr><th>Kaynak → hedef</th><th>Ürün / beden</th><th>Adet</th><th>Beklenen katkı</th><th>Taşıma + fırsat maliyeti</th><th>Net katkı</th><th>Karar kaydı</th></tr></thead><tbody>${result.recommendations.map((r,i)=>{const d=decisionFor(r);return `<tr><td><span class="initiative">${esc(r.from)} → ${esc(r.to)}</span><span class="quiet">Kaynakta korunan: ${r.protectedUnits} adet</span></td><td>${esc(r.sku)} / ${esc(r.size)}</td><td>${r.qty}</td><td>${money(r.expectedMargin)}</td><td>${money(r.freight+r.donorOpportunity)}</td><td style="color:var(--green)"><strong>${money(r.net)}</strong></td><td>${d?badge(d.decision==='approve'?'Onay kaydı':'Ret kaydı',d.decision==='approve'?'green':'amber')+`<span class="quiet">${esc(d.actor)}</span>`:`<button class="button slim" data-transfer="${i}" data-decision="approve">Onayla</button> <button class="button slim" data-transfer="${i}" data-decision="decline">Reddet</button>`}</td></tr>`;}).join('')||'<tr><td colspan="7" class="empty">Bu koşullarda pozitif katkılı transfer adayı yok.</td></tr>'}</tbody></table></div><div class="panel-body"><h3>Kararın hesabı</h3><p class="fine">Beklenen net katkı = adet × hedef birim marjı × satış olasılığı − kaynak fırsat maliyeti − sabit ve değişken taşıma. Kaynak mağazada beklenen talep + ek koruma stoğu tutulur. Adaylar birim katkı sırasıyla işlenir; aynı stok ikinci kez tahsis edilmez.</p><p class="source-note">Talep ve olasılıklar çalışma alanının girdileridir. Varsayımlar değiştiğinde eski onaylar yeni öneriye taşınmaz. Kaydedilen karar, bu uygulamada bir sevkiyat emri oluşturmaz.</p></div></section><section class="panel"><div class="panel-head"><h2>Stok girdileri</h2><p>İncelemek için kayıtları açın; kendi verilerinizi çalışma alanı JSON'u ile yükleyin.</p></div><div class="table-wrap"><table><thead><tr><th>Mağaza</th><th>Ürün / beden</th><th>Stok</th><th>Rezerve</th><th>Beklenen talep</th><th>Hedef satış olasılığı</th><th>Kaynak fırsat olasılığı</th><th>Veri tarihi</th></tr></thead><tbody>${workspace.stock.map(r=>`<tr><td>${esc(r.store)}</td><td>${esc(r.sku)} / ${esc(r.size)}</td><td>${r.stock}</td><td>${r.reserved}</td><td>${r.demand}</td><td>${num(r.sellProbability*100)}%</td><td>${num(r.donorLossProbability*100)}%</td><td>${esc(r.observedAt)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  }
+  function benefits(s){
+    const measured=workspace.projects.filter(p=>E.benefit(p));
+    return kpis([['Canlı iş akışı',s.live,'İş sahibi ve devir kapsamıyla'],['Ölçüm kaydı',measured.length,'Dönemi ve ölçüm türü belli'],['Finans incelenmiş nakit',short(s.cash),'Nakit / katkı sınıfı'],['Finans incelemesi bekleyen',s.measured.filter(m=>!m.financeReviewed).length,'İncelenen ve bekleyen kayıtlar ayrı']])+`<section class="panel"><div class="panel-head"><h2>Fayda değerlendirme defteri</h2><p>Kapasite değerini nakit gerçekleşmesine eklemeden, dönem sonucunu inceleyin.</p></div><div class="panel-body">${measured.map(p=>{const m=E.benefit(p);return `<article class="decision"><div class="row"><h3>${esc(title(p))}</h3>${badge(m.financeReviewed?'Finans incelendi':'Finans incelemesi bekliyor',m.financeReviewed?'green':'amber')}</div><p>${esc(m.period)} · ${esc(p.owner)} · ${esc(m.kind==='capacity'?'İş gücü kapasitesi değeri':m.kind==='contribution'?'Katkı marjı':'Nakit etkisi')}</p><div class="metric-strip"><div><small>Hedef net dönem değeri</small><strong>${money(m.target)}</strong></div><div><small>Ölçülen net dönem değeri</small><strong>${money(m.net)}</strong></div><div><small>Hedefe fark</small><strong class="${m.variance<0?'ledger-negative':''}">${money(m.variance)}</strong></div></div><p class="fine">(${p.measurement.baselinePerUnit} − ${p.measurement.currentPerUnit}) × ${p.measurement.volume} × ${p.measurement.unitValue} ₺ × ${num(p.measurement.attribution*100)}% atıf − ${money(p.measurement.periodCost)} dönem maliyeti.</p><p class="source-note">Bu kayıt ${m.kind==='capacity'?'kapasite değeridir; nakit toplamından ayrı raporlanır.':'belirtilen dönem için raporlanır.'} Sonucun yorumu, karşılaştırma dönemi ve atıf varsayımıyla birlikte yapılır.</p></article>`;}).join('')||'<p class="empty">Henüz canlı fayda ölçümü kaydı yok.</p>'}</div></section><section class="panel"><div class="panel-head"><h2>Bir sonraki finans değerlendirmesi</h2></div><div class="panel-body"><ol class="policy-list"><li>Başlangıç ölçümü ile sonuç aynı iş kapsamını ve dönemi mi kapsıyor?</li><li>Hacim, fiyat veya sezon etkisi ayrı ele alındı mı?</li><li>İnceleme, yeniden işleme, lisans ve işletim maliyeti dahil mi?</li><li>Serbest kalan kapasite için bütçe, dış kaynak veya çalışma planı kararı var mı?</li><li>İş sahibi, devam / yeniden tasarım / genişletme kararını ne zaman alacak?</li></ol></div></section>`;
+  }
+  function navigate(v){view=v;render();status('');}
+  function bindView(){
+    document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;navigate('portfolio');});
+    document.querySelectorAll('[data-select]').forEach(row=>{const select=()=>{selected=row.dataset.select;render();};row.onclick=select;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}};});
+    if($('#budget'))$('#budget').onchange=e=>{const n=Number(e.target.value);if(!Number.isFinite(n)||n<0||n>1e9)return status('Bütçe 0 ile 1 milyar arasında olmalı.');budget=n;render();};
+    if($('#days'))$('#days').onchange=e=>{const n=Number(e.target.value);if(!Number.isFinite(n)||n<0||n>5000)return status('İş günü 0 ile 5000 arasında olmalı.');days=n;render();};
+    if($('#project-form'))$('#project-form').onsubmit=e=>{
+      e.preventDefault();const f=new FormData(e.target),p=project(),draft=JSON.parse(JSON.stringify(p));
+      ['owner','baseline','successMetric','buildBuy'].forEach(k=>draft[k]=String(f.get(k)||''));
+      ['annualBenefit','implementationCost','annualRunCost'].forEach(k=>draft.economics[k]=Number(f.get(k)));
+      draft.economics.adoption=Number(f.get('adoption'))/100;
+      Object.keys(draft.controls).forEach(k=>draft.controls[k]=f.has(k));
+      if(p.stage==='POC')draft.measurement={...draft.measurement,pocAccepted:f.has('pocAccepted')};
+      try{const next={...workspace,projects:workspace.projects.map(v=>v.id===draft.id?draft:v)};workspace=E.validateWorkspace(next);render();status('İş dosyası bu oturumda güncellendi. Kalıcı kopya için çalışmayı indirin.');}catch(err){status(err.message);}
+    };
+    if($('#advance'))$('#advance').onclick=()=>{
+      const actor=$('#stage-actor').value.trim();if(!actor)return status('Geçiş kararını kaydeden kişiyi belirtin.');
+      const p=project(),next=E.stages[E.stages.indexOf(p.stage)+1];
+      const outcome=E.moveStage(p,next,actor,new Date().toISOString());
+      if(outcome.changed){workspace.projects=workspace.projects.map(v=>v.id===p.id?outcome.project:v);render();status('Aşama kararı kaydedildi. Kalıcı kopya için çalışmayı indirin.');}else status(outcome.missing.join(' · '));
+    };
+    if($('#csv-export'))$('#csv-export').onclick=()=>download(E.portfolioCSV(workspace.projects),'retail-ai-portfolio.csv','text/csv;charset=utf-8');
+    [['#fixed-freight','fixedFreight'],['#unit-freight','unitFreight'],['#safety-units','safetyUnits']].forEach(([selector,key])=>{if($(selector))$(selector).onchange=e=>{
+      const value=Number(e.target.value),draft=JSON.parse(JSON.stringify(workspace));draft.policy[key]=value;
+      try{workspace=E.validateWorkspace(draft);render();status('Transfer önerileri yeni varsayımlarla hesaplandı.');}catch(err){status(err.message);}
+    };});
+    document.querySelectorAll('[data-transfer]').forEach(b=>b.onclick=()=>{
+      const actor=$('#transfer-actor').value.trim();if(!actor)return status('Kararı kaydeden planlama sorumlusunu belirtin.');
+      const rec=E.transfers(workspace.stock,workspace.policy).recommendations[Number(b.dataset.transfer)];
+      workspace.transferDecisions.push({id:rec.id,decision:b.dataset.decision,actor,at:new Date().toISOString(),basis:basis(rec)});
+      render();status('Karar bu çalışma alanına kaydedildi. Sevkiyat emri gönderilmedi.');
+    });
+  }
+  function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
+  $('#export-json').onclick=()=>download(JSON.stringify(workspace,null,2),'retail-value-workspace.json','application/json');
+  $('#import-btn').onclick=()=>$('#import-file').click();
+  $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>500000)throw Error('Dosya en fazla 500 KB olabilir.');const incoming=JSON.parse(await file.text());workspace=E.validateWorkspace(incoming);selected=workspace.projects[0]?.id;render();status('Çalışma alanı yüklendi; bütün sonuçlar yeniden hesaplandı.');}catch(err){status('Yükleme yapılamadı: '+err.message);}finally{e.target.value='';}};
+  $('#print').onclick=()=>window.print();$('#help').onclick=()=>$('#help-dialog').showModal();$('#close-help').onclick=()=>$('#help-dialog').close();
+  $('#reset').onclick=()=>{workspace=E.validateWorkspace(seed);selected='R01';view='meeting';budget=650000;days=60;$('#help-dialog').close();render();status('Başlangıç çalışma alanı açıldı.');};
+  render();
+})();
+
+</script>
+</body></html>
