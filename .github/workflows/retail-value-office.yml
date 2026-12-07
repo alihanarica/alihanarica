@@ -1,0 +1,32 @@
+name: Retail Value Office
+on:
+  push:
+    paths:
+      - 'retail-value-office.html'
+      - 'retail-value-office-source.zip'
+      - 'RETAIL_VALUE_OFFICE.md'
+      - '.github/workflows/retail-value-office.yml'
+  pull_request:
+    paths:
+      - 'retail-value-office.html'
+      - 'retail-value-office-source.zip'
+      - '.github/workflows/retail-value-office.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decision-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Extract source package
+        run: python3 -m zipfile -e retail-value-office-source.zip /tmp/retail-review
+      - name: Check business decision contracts
+        run: node --test /tmp/retail-review/retail-value-office/tests/engine.test.js
+      - name: Verify source and standalone release
+        run: |
+          python3 /tmp/retail-review/retail-value-office/build.py --check
+          cmp retail-value-office.html /tmp/retail-review/retail-value-office/index.html
