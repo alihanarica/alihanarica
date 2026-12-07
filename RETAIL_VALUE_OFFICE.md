@@ -14,6 +14,8 @@ Download **`retail-value-office.html`** and open it. For the editable source, te
 
 The opening workspace contains explicitly labelled example retail initiatives and inventory. Use **JSON yükle** to bring a workspace in the same schema. Every output is recalculated from the inputs.
 
+![Retail Value Office — AI portfolio and business decisions](retail-value-office.jpg)
+
 ## Four workspaces
 
 | Workspace | Decision | Output |
