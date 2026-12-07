@@ -19,6 +19,12 @@ One idea runs through every project here: **AI proposes, deterministic rules and
 
 Small, honest, working systems rather than slideware. Every project below runs and shows a real screenshot; most have tests or a verifier that run on GitHub Actions on every change, and each README says plainly what the project does not claim. I build with AI coding assistants; the design, review and testing are mine.
 
+#### Retail AI portfolio and operating decisions
+
+**[Retail Value Office](RETAIL_VALUE_OFFICE.md)** — AI investment allocation, business stage gates, size-and-stock transfer decisions and a Finance review ledger. Product owner and developer: **Alihan ARICA**.
+
+[Open the product](https://htmlpreview.github.io/?https://github.com/alihanarica/alihanarica/blob/main/retail-value-office.html) · [Product brief and source](RETAIL_VALUE_OFFICE.md) · [Automated checks](https://github.com/alihanarica/alihanarica/actions/runs/47802111444)
+
 #### AI agents for enterprise decisions
 
 *Field prototypes, all on synthetic data. Each one answers one business question and leaves the final decision to a person.*
