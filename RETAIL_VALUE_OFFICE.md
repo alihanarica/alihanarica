@@ -26,9 +26,9 @@ The opening workspace contains explicitly labelled example retail initiatives an
 ### A five-minute operating review
 
 1. Open **Karar gündemi**. The starting TRY 650,000 budget and 60 delivery days fund one ready initiative. The return-resolution initiative waits for privacy review.
-2. Increase the budget to TRY 800,000 and capacity to 70 days. Size availability and sourcing exceptions can now be funded together.
+2. Increase the budget to TRY 800,000 and capacity to 70 days. Click **Yatırım önerisini hesapla**. Size availability and sourcing exceptions can now be funded together.
 3. Open the return-resolution initiative. Record the business owner's privacy review and update the case. Its status and investment eligibility recalculate.
-4. Open **Beden & stok**. One aged stock record is excluded. Increase transport cost and watch uneconomic transfers leave the worklist.
+4. Open **Beden & stok**. One aged stock record is excluded. Increase transport cost and click **Transfer önerilerini hesapla**; uneconomic transfers leave the worklist.
 5. Name the planner and record a transfer decision. Change a policy assumption: the earlier decision no longer applies to the changed proposal.
 6. Open **Fayda defteri**. The invoice-review workflow has a measured capacity value below its period target. Capacity remains separate from realised cash.
 7. Export the workspace JSON, the portfolio CSV or a printable decision note.
